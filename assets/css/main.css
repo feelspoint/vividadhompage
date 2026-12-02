@@ -1131,7 +1131,7 @@ input, select, textarea {
 					opacity: 0.5;
 				}
 
-			#thumbnails article h2, #thumbnails article p {
+			#thumbnails article h2, #thumbnails article h3, #thumbnails article p {
 				display: none;
 			}
 
@@ -1323,6 +1323,10 @@ input, select, textarea {
 				color: rgba(255, 255, 255, 0.5);
 				z-index: 1;
 			}
+
+				#viewer .slide .caption h3 {
+					font-size: 1.25em;
+				}
 
 				#viewer .slide .caption h2, #viewer .slide .caption h3, #viewer .slide .caption h4, #viewer .slide .caption h5, #viewer .slide .caption h6 {
 					color: #fff;

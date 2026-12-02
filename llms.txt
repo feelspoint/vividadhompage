@@ -4,6 +4,14 @@
 
 비비다드(VIVIDAD)는 캠페인 전략 기획, 앱 이용자 확보(UA) 마케팅, 미디어·매체 운영, 애드테크 솔루션을 제공하는 디지털 퍼포먼스 마케팅 파트너입니다.
 
+## Key facts / 핵심 정보
+- Legal name: VIVIDAD Co., Ltd. (주식회사 비비다드 / 비비다드)
+- What it is: digital performance marketing partner (디지털 퍼포먼스 마케팅 파트너) — campaign & media agency, app user acquisition (UA) marketing, AdTech, strategic investment
+- Offices: Seoul (Guro-gu) and Jeju (Hallim-eup)
+- Languages: Korean, English
+- Contact: vividad@vividad.net
+- Homepage photos: original works photographed by VIVIDAD (all rights reserved)
+
 ## Business areas / 주요 사업
 - Media & Campaign Agency — 캠페인 및 미디어 대행
 - App UA Marketing (incl. UAC) — 앱 이용자확보 마케팅
@@ -34,3 +42,5 @@ Overview page: https://vividad.net/family/
 - Seoul Office: 2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea
 - Jeju Office: 2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do, Republic of Korea
 - Partnership inquiry form: https://vividad.net/#partnership-inquiry-title
+
+_Last updated: 2026-12-02_
