@@ -23,9 +23,10 @@
 - Technology: offers marketing solutions and its own AdTech-based independent platform. (애드테크 기반 자체 플랫폼 개발·운영)
 
 ## Family services / 패밀리 서비스
-- AD Safari (애드사파리): https://ad-safari.co.kr/ — VIVIDAD's AdTech-based digital advertising platform. Intro: https://vividad.net/family/ad-safari/
-- 운세로또 (Unselotto): https://unselotto.ad-safari.co.kr/ — fortune + lotto number recommendation entertainment service. Intro: https://vividad.net/family/unselotto/
-- 쿠팡파트너스 상품 추천: https://coupang.ad-safari.co.kr/ — Coupang product and deal recommendations (Coupang Partners). Intro: https://vividad.net/family/coupang/
+Overview page: https://vividad.net/family/
+- AD Safari (애드사파리): https://ad-safari.co.kr/ — VIVIDAD's AdTech-based digital advertising platform.
+- 운세로또 (Unselotto): https://unselotto.ad-safari.co.kr/ — fortune + lotto number recommendation entertainment service.
+- 쿠팡파트너스 상품 추천: https://coupang.ad-safari.co.kr/ — Coupang product and deal recommendations (Coupang Partners).
 
 ## Contact / 연락처
 - Website: https://vividad.net/
