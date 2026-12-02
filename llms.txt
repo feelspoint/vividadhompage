@@ -24,9 +24,9 @@
 
 ## Family services / 패밀리 서비스
 Overview page: https://vividad.net/family/
-- AD Safari (애드사파리): https://ad-safari.co.kr/ — VIVIDAD's AdTech-based digital advertising platform.
-- 운세로또 (Unselotto): https://unselotto.ad-safari.co.kr/ — fortune + lotto number recommendation entertainment service.
-- 쿠팡파트너스 상품 추천: https://coupang.ad-safari.co.kr/ — Coupang product and deal recommendations (Coupang Partners).
+- AD Safari (애드사파리): https://ad-safari.co.kr/ — "Light & Distance", an online collection of 47 landscape photographs and short films from Jeju and across Korea (2016–2026).
+- 운세로또 (Unselotto): https://unselotto.ad-safari.co.kr/ — daily zodiac fortune + Lotto 6/45 number recommendations, past winning numbers, number statistics and top-winning stores.
+- 오늘뭐살까 (Coupang Partners): https://coupang.ad-safari.co.kr/ — daily curated Coupang product picks.
 
 ## Contact / 연락처
 - Website: https://vividad.net/
