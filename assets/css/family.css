@@ -1,0 +1,52 @@
+/* Family service intro pages (/family/*) */
+:root {
+	--text: #444;
+	--muted: #888;
+	--line: #e5e5e5;
+	--accent: #00D3B7;
+	--bg: #fff;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: "Roboto", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", Helvetica, sans-serif;
+	line-height: 1.75;
+	word-break: keep-all;
+	overflow-wrap: break-word;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+.brand { display: inline-block; border: 0; }
+.brand img { display: block; width: 120px; height: auto; }
+.breadcrumb { margin: 24px 0 8px; font-size: 13px; color: var(--muted); }
+.breadcrumb a { color: var(--muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); }
+h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.4; color: #333; letter-spacing: -0.02em; }
+.lead { margin: 0 0 24px; font-size: 16px; color: #555; }
+h2 { margin: 36px 0 10px; font-size: 18px; color: #333; }
+p { margin: 0 0 12px; }
+ul { margin: 0 0 12px; padding-left: 1.2em; }
+li { margin-bottom: 4px; }
+.cta {
+	display: inline-block;
+	margin: 8px 0 4px;
+	padding: 10px 20px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	color: #333;
+	text-decoration: none;
+	font-weight: 700;
+}
+.cta:hover { border-color: var(--accent); color: var(--accent); }
+.url { font-size: 13px; color: var(--muted); }
+.note { margin-top: 24px; padding: 12px 14px; background: #f7f7f7; border-radius: 4px; font-size: 13px; color: #777; }
+dl.info { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 14px; }
+dl.info dt { color: var(--muted); }
+dl.info dd { margin: 0; }
+dl.info a { color: inherit; }
+.others { font-size: 14px; }
+.others a { color: #555; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: #aaa; }
+footer a { color: #999; text-decoration: none; }
