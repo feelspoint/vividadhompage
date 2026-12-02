@@ -432,6 +432,70 @@
 					font-size: 12px;
 				}
 			}
+
+			/* Footer: copyright + Family Site */
+			#footer .footer-meta {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-start;
+				justify-content: flex-end;
+				gap: 0.5em 1em;
+			}
+			#footer .footer-meta .copyright {
+				margin: 0;
+			}
+			#footer .family-site {
+				font-size: 0.8em;
+				color: #aaa;
+				text-align: left;
+			}
+			#footer .family-site summary {
+				cursor: pointer;
+				list-style: none;
+				border: 1px solid #ddd;
+				border-radius: 3px;
+				padding: 0.1em 0.6em;
+				white-space: nowrap;
+				user-select: none;
+			}
+			#footer .family-site summary::-webkit-details-marker {
+				display: none;
+			}
+			#footer .family-site summary::after {
+				content: " \25BE";
+			}
+			#footer .family-site[open] summary::after {
+				content: " \25B4";
+			}
+			#footer .family-site ul {
+				list-style: none;
+				margin: 0.4em 0 0 0;
+				padding: 0.4em 0.6em;
+				border: 1px solid #eee;
+				border-radius: 3px;
+			}
+			#footer .family-site li {
+				padding: 0.15em 0;
+			}
+			#footer .family-site a {
+				border-bottom: none;
+				color: #999;
+			}
+			#footer .family-site a:hover {
+				color: #00D3B7;
+			}
+			#footer .photo-copyright {
+				margin: 0.75em 0 0 0;
+				font-size: 0.65em;
+				line-height: 1.6;
+				color: #bbb;
+				word-break: keep-all;
+			}
+			@media (max-width: 480px) {
+				#footer .footer-meta {
+					justify-content: center;
+				}
+			}
 		</style>
 		<!-- 탭 -->
 
@@ -668,9 +732,21 @@ function openTab(evt, tabId) {
 								</ul>
 							</form>
 						</section>
-						<ul class="copyright">
-							<li>&copy; 2026 by VIVIDAD Co., Ltd.</li>
-						</ul>
+						<div class="footer-meta">
+							<ul class="copyright">
+								<li>&copy; 2026 by VIVIDAD Co., Ltd. All rights reserved.</li>
+							</ul>
+							<details class="family-site">
+								<summary>Family Site</summary>
+								<ul>
+									<li><a href="https://vividad.net/">VIVIDAD 회사 홈페이지</a></li>
+									<li><a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a></li>
+									<li><a href="https://unselotto.ad-safari.co.kr/" target="_blank" rel="noopener">운세로또</a></li>
+									<li><a href="https://coupang.ad-safari.co.kr/" target="_blank" rel="noopener">쿠팡파트너스</a></li>
+								</ul>
+							</details>
+						</div>
+						<p class="photo-copyright">이 사이트의 모든 사진은 VIVIDAD가 직접 촬영한 저작물로, 무단 복제 및 사용을 금합니다.<br /><span lang="en">All photographs on this site are original works by VIVIDAD. Unauthorized reproduction or use is prohibited.</span></p>
 					</footer>
 
 			</div>
