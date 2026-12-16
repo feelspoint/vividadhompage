@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WR3G9X2Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<title>GEO(생성형 엔진 최적화): AI 답변에 인용되는 사이트 만들기 | 개발노트 | VIVIDAD</title>
+<meta name="description" content="ChatGPT, Perplexity, Google AI 개요처럼 AI가 답을 만들어 주는 검색이 늘고 있습니다. AI가 사이트를 정확히 이해하고 인용하게 만드는 GEO의 기본을 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="VIVIDAD Co., Ltd.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://vividad.net/dev/geo-generative-engine-optimization/">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/images/vividad_CI_r.png">
+<link rel="alternate" type="application/rss+xml" title="VIVIDAD 비비다드" href="https://vividad.net/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VIVIDAD 비비다드">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://vividad.net/dev/geo-generative-engine-optimization/">
+<meta property="og:title" content="GEO(생성형 엔진 최적화): AI 답변에 인용되는 사이트 만들기 | 개발노트 | VIVIDAD">
+<meta property="og:description" content="ChatGPT, Perplexity, Google AI 개요처럼 AI가 답을 만들어 주는 검색이 늘고 있습니다. AI가 사이트를 정확히 이해하고 인용하게 만드는 GEO의 기본을 정리했습니다.">
+<meta property="og:image" content="https://vividad.net/images/og/dev-geo-generative-engine-optimization.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GEO(생성형 엔진 최적화): AI 답변에 인용되는 사이트 만들기 | 개발노트 | VIVIDAD">
+<meta name="twitter:description" content="ChatGPT, Perplexity, Google AI 개요처럼 AI가 답을 만들어 주는 검색이 늘고 있습니다. AI가 사이트를 정확히 이해하고 인용하게 만드는 GEO의 기본을 정리했습니다.">
+<meta name="twitter:image" content="https://vividad.net/images/og/dev-geo-generative-engine-optimization.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261216-1">
+<meta property="article:published_time" content="2026-12-14">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://vividad.net/dev/geo-generative-engine-optimization/#post", "headline": "GEO(생성형 엔진 최적화): AI 답변에 인용되는 사이트 만들기", "description": "ChatGPT, Perplexity, Google AI 개요처럼 AI가 답을 만들어 주는 검색이 늘고 있습니다. AI가 사이트를 정확히 이해하고 인용하게 만드는 GEO의 기본을 정리했습니다.", "datePublished": "2026-12-14", "dateModified": "2026-12-16", "inLanguage": "ko-KR", "mainEntityOfPage": "https://vividad.net/dev/geo-generative-engine-optimization/", "author": {"@id": "https://vividad.net/#organization"}, "publisher": {"@id": "https://vividad.net/#organization"}, "image": ["https://vividad.net/images/blog/city-002.webp"], "articleSection": "개발노트", "keywords": "GEO, AI검색, 생성형엔진최적화, llms.txt, 구조화데이터, SEO", "wordCount": 2068}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://vividad.net/"}, {"@type": "ListItem", "position": 2, "name": "개발노트", "item": "https://vividad.net/dev/"}, {"@type": "ListItem", "position": 3, "name": "GEO(생성형 엔진 최적화): AI 답변에 인용되는 사이트 만들기", "item": "https://vividad.net/dev/geo-generative-engine-optimization/"}]}, {"@type": "Organization", "@id": "https://vividad.net/#organization", "name": "VIVIDAD Co., Ltd.", "alternateName": ["VIVIDAD", "비비다드", "비비다드(VIVIDAD)"], "url": "https://vividad.net/", "logo": "https://vividad.net/images/vividad_CI_r.png", "slogan": "OUR EXPERIENCE YOUR SUCCESS", "description": "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다.", "address": [{"@type": "PostalAddress", "name": "Seoul Office", "streetAddress": "디지털로31길 12, 2층", "addressLocality": "구로구", "addressRegion": "서울특별시", "addressCountry": "KR"}, {"@type": "PostalAddress", "name": "Jeju Office", "streetAddress": "한림읍 귀덕로 82, 2층", "addressLocality": "제주시", "addressRegion": "제주특별자치도", "addressCountry": "KR"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://vividad.net/contact/", "availableLanguage": ["Korean", "English"]}, "knowsAbout": ["디지털 퍼포먼스 마케팅", "앱 이용자 확보(UA)", "검색광고", "배너광고", "애드테크", "웹 개발", "앱 개발", "검색엔진 최적화"], "brand": {"@type": "Brand", "name": "AD Safari", "url": "https://ad-safari.co.kr/"}}]}</script>
+<meta name="google-adsense-account" content="ca-pub-6427444964110240">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6427444964110240" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="/" aria-label="VIVIDAD 홈"><img src="/images/vividad_CI_r.png" alt="VIVIDAD 비비다드" width="360" height="254"></a>
+    <nav class="site-nav" aria-label="주요 메뉴"><ul><li><a href="/about/">회사소개</a></li><li><a href="/services/">서비스</a></li><li><a href="/insights/">인사이트</a></li><li><a href="/dev/" aria-current="page">개발노트</a></li><li><a href="/travel/">여행</a></li><li><a href="/food/">맛집기록</a></li><li><a href="/gallery/">갤러리</a></li><li><a href="/contact/">문의</a></li></ul></nav>
+  </div>
+</header>
+<main id="content">
+<article class="post">
+  <header class="post-head">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a> <span aria-hidden="true">/</span> <a href="/dev/">개발노트</a> <span aria-hidden="true">/</span> <span aria-current="page">GEO(생성형 엔진 최적화): AI 답변에 인용되는 사이트 만들기</span></nav>
+    <p class="post-cat"><a href="/dev/">개발노트</a></p>
+    <h1>GEO(생성형 엔진 최적화): AI 답변에 인용되는 사이트 만들기</h1>
+    <p class="post-lead">ChatGPT, Perplexity, Google AI 개요처럼 AI가 답을 만들어 주는 검색이 늘고 있습니다. AI가 사이트를 정확히 이해하고 인용하게 만드는 GEO의 기본을 정리했습니다.</p>
+    <p class="post-meta"><time datetime="2026-12-14">2026.12.14</time> · VIVIDAD · 4분 읽기</p>
+  </header>
+  <figure class="post-cover"><img src="/images/blog/city-002-sm.webp" srcset="/images/blog/city-002-sm.webp 900w, /images/blog/city-002.webp 2000w" sizes="(min-width: 1100px) 1040px, 100vw" width="2000" height="1500" alt="GEO(생성형 엔진 최적화): AI 답변에 인용되는 사이트 만들기" fetchpriority="high"></figure>
+  <div class="post-body">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol><li><a href="#seo와-geo는-무엇이-다를까">SEO와 GEO는 무엇이 다를까</a></li><li><a href="#1-ai-검색-로봇이-들어올-수-있게">1. AI 검색 로봇이 들어올 수 있게</a></li><li><a href="#2-질문에-바로-답하는-문장">2. 질문에 바로 답하는 문장</a></li><li><a href="#3-자주-묻는-질문faq">3. 자주 묻는 질문(FAQ)</a></li><li><a href="#4-구조화-데이터로-누가-무엇을을-분명하게">4. 구조화 데이터로 &quot;누가, 무엇을&quot;을 분명하게</a></li><li><a href="#5-llmstxt">5. llms.txt</a></li><li><a href="#6-날짜와-출처를-밝히기">6. 날짜와 출처를 밝히기</a></li><li><a href="#7-확인하는-방법">7. 확인하는 방법</a></li><li><a href="#정리">정리</a></li></ol></nav>
+    <p>예전에는 검색하면 링크 목록이 나왔고, 사람이 링크를 눌러 답을 찾았습니다. 요즘은 ChatGPT, Perplexity, Google의 AI 개요처럼 AI가 여러 페이지를 읽고 답을 요약해 보여 주는 경우가 많아졌습니다. 이때 답변 옆에 출처로 붙는 사이트가 새로운 &quot;검색 노출&quot;이 됩니다.</p>
+<p>GEO(Generative Engine Optimization, 생성형 엔진 최적화)는 AI가 사이트의 내용을 정확하게 이해하고, 답변에 인용하도록 돕는 작업을 말합니다. 이 글은 vividad.net에 적용한 GEO 항목을 정리한 것입니다.</p>
+<h2 id="seo와-geo는-무엇이-다를까">SEO와 GEO는 무엇이 다를까</h2>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>SEO</th><th>GEO</th></tr></thead><tbody><tr><td>목표</td><td>검색 결과 목록에 높게 노출</td><td>AI 답변에 출처로 인용</td></tr><tr><td>읽는 주체</td><td>검색엔진 로봇과 사람</td><td>검색 로봇과 AI 모델</td></tr><tr><td>중요한 것</td><td>주제 적합성, 링크, 속도</td><td>정확한 사실, 명확한 문장, 출처 신뢰도</td></tr></tbody></table></div>
+<p>둘은 서로 다른 일이 아닙니다. AI 검색도 대부분 검색엔진이 수집한 페이지를 바탕으로 답을 만들기 때문에, SEO 기본기가 갖춰진 사이트가 GEO에서도 유리합니다. GEO는 그 위에 &quot;AI가 오해 없이 인용할 수 있는가&quot;를 한 번 더 점검하는 일에 가깝습니다.</p>
+<h2 id="1-ai-검색-로봇이-들어올-수-있게">1. AI 검색 로봇이 들어올 수 있게</h2>
+<p>AI 서비스는 각자의 로봇으로 페이지를 수집합니다. 예를 들어 OpenAI의 OAI-SearchBot, Anthropic의 Claude-SearchBot, Perplexity의 PerplexityBot이 있습니다. 이 로봇들도 <code>robots.txt</code>를 따르므로, 막아 두면 답변에 인용될 기회도 줄어듭니다.</p>
+<p>회사 소개처럼 널리 알려질수록 좋은 사이트라면 허용하는 편이 유리합니다. 반대로 공개하고 싶지 않은 영역이 있다면 그 경로만 막습니다.</p>
+<aside class="note">중요한 내용은 자바스크립트 실행 뒤에야 보이는 방식보다 HTML에 바로 들어 있는 편이 안전합니다. 모든 로봇이 자바스크립트를 실행하지는 않기 때문입니다. vividad.net은 정적 HTML로 만들어 모든 글이 HTML에 그대로 들어 있습니다.</aside>
+<h2 id="2-질문에-바로-답하는-문장">2. 질문에 바로 답하는 문장</h2>
+<p>AI는 질문에 대한 답을 페이지에서 찾아 요약합니다. 그래서 답이 문단 깊숙이 숨어 있는 글보다, 질문과 답이 분명한 글이 인용되기 쉽습니다.</p>
+<ul><li>소제목을 질문이나 핵심 주제로 씁니다. 예: &quot;ads.txt는 어디에 올려야 하나요?&quot;</li><li>소제목 바로 아래 첫 문장에 결론을 씁니다.</li><li>숫자, 날짜, 이름처럼 확인할 수 있는 사실을 정확하게 씁니다.</li><li>비교 내용은 표로, 순서가 있는 내용은 번호 목록으로 정리합니다.</li></ul>
+<h2 id="3-자주-묻는-질문faq">3. 자주 묻는 질문(FAQ)</h2>
+<p>FAQ는 질문과 답이 짝을 이룬 형식이라 AI가 활용하기 좋습니다. vividad.net의 <a href="/services/">서비스 페이지</a>에는 실제로 많이 받는 질문을 FAQ로 정리하고, 같은 내용을 FAQPage 구조화 데이터로도 표시했습니다.</p>
+<h2 id="4-구조화-데이터로-누가-무엇을을-분명하게">4. 구조화 데이터로 &quot;누가, 무엇을&quot;을 분명하게</h2>
+<p>AI가 잘못 인용하는 흔한 경우가 회사 이름, 서비스, 연락처 같은 기본 정보를 섞어 버리는 것입니다. Schema.org 구조화 데이터(JSON-LD)로 이 정보를 명확하게 적어 둡니다.</p>
+<ul><li><strong>Organization</strong>: 회사 이름, 로고, 주소, 운영 서비스</li><li><strong>WebSite</strong>: 사이트 이름과 대표 주소</li><li><strong>BlogPosting</strong>: 글 제목, 작성 주체, 작성일과 수정일</li><li><strong>FAQPage</strong>, <strong>BreadcrumbList</strong>: 질문과 답, 페이지 위치</li></ul>
+<p>회사 이름은 사이트 전체에서 같은 표기를 씁니다. vividad.net은 &quot;VIVIDAD(비비다드)&quot;처럼 영문과 한글 표기를 함께 적어, 어느 쪽으로 물어도 같은 회사로 이해되도록 했습니다.</p>
+<h2 id="5-llmstxt">5. llms.txt</h2>
+<p>llms.txt는 사이트의 핵심 정보와 주요 페이지 목록을 Markdown으로 정리해 사이트 최상단에 두는 파일입니다. 아직 모든 AI 서비스가 공식적으로 사용하는 표준은 아니지만, 만드는 데 부담이 적고 회사 정보를 한곳에 정확하게 모아 둘 수 있습니다.</p>
+<p>vividad.net의 llms.txt에는 회사 소개, 서비스, 운영 사이트, 그리고 글 목록이 들어 있습니다. 글을 새로 쓰면 빌드 과정에서 자동으로 갱신됩니다.</p>
+<h2 id="6-날짜와-출처를-밝히기">6. 날짜와 출처를 밝히기</h2>
+<p>AI는 오래된 정보와 최신 정보를 구분하려고 날짜를 참고합니다.</p>
+<ul><li>글마다 작성일과 수정일을 표시하고, 내용을 고치면 수정일을 갱신합니다.</li><li>외부 자료를 인용할 때는 출처를 함께 적습니다.</li><li>직접 해 본 결과(설정 화면, 겪은 오류, 실제 수치)는 다른 곳에 없는 정보라 인용 가치가 높습니다.</li></ul>
+<h2 id="7-확인하는-방법">7. 확인하는 방법</h2>
+<p>GEO는 아직 SEO처럼 정리된 보고서가 많지 않습니다. 그래서 직접 확인하는 습관이 중요합니다.</p>
+<ol><li>AI 검색 서비스에 회사 이름이나 글 주제를 물어보고, 답변과 출처를 확인합니다.</li><li>잘못된 정보가 나오면 사이트의 해당 내용을 더 분명하게 고칩니다.</li><li>분석 도구에서 AI 서비스로부터 들어온 방문(참조 사이트)을 따로 살펴봅니다.</li></ol>
+<h2 id="정리">정리</h2>
+<p>GEO의 핵심은 AI를 속이는 기술이 아니라, 사이트의 내용을 정확하고 읽기 쉽게 정리하는 일입니다. 질문에 바로 답하는 문장, 일관된 회사 정보, 구조화 데이터, 날짜와 출처를 갖추면 사람에게도 AI에게도 좋은 사이트가 됩니다.</p>
+<p>SEO 기본기는 <a href="/dev/content-seo-basics/">콘텐츠 사이트 SEO 기본기</a>에서, 검색엔진 등록 과정은 <a href="/dev/search-and-ai-search-setup/">검색 등록 체크리스트</a>에서 볼 수 있습니다. 비비다드의 웹 개발 서비스는 <a href="/services/#development">서비스 소개</a>에서 확인하세요.</p>
+    <ul class="tags"><li>#GEO</li><li>#AI검색</li><li>#생성형엔진최적화</li><li>#llms.txt</li><li>#구조화데이터</li><li>#SEO</li></ul>
+    <aside class="author">
+      <img src="/images/vividad_CI_r.png" alt="" width="360" height="254">
+      <div><p><strong>VIVIDAD 비비다드</strong></p><p>디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다. 글과 사진은 VIVIDAD가 직접 쓰고 찍었습니다.</p><p><a href="/about/">회사소개</a> · <a href="/contact/">문의하기</a></p></div>
+    </aside>
+  </div>
+</article>
+<section class="section related"><div class="inner"><h2 class="section-title">함께 읽기</h2><div class="cards"><article class="card">
+  <a href="/dev/adsense-ads-txt-guide/">
+    <div class="card-img"><img src="/images/blog/sky-006-sm.webp" srcset="/images/blog/sky-006-sm.webp 900w, /images/blog/sky-006.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="2000" alt="애드센스 ads.txt와 app-ads.txt 설정, 그리고 자주 만나는 상태 메시지" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">개발노트</p>
+      <h3>애드센스 ads.txt와 app-ads.txt 설정, 그리고 자주 만나는 상태 메시지</h3>
+      <p class="card-desc">애드센스 승인 과정에서 만나는 ads.txt 설정 방법과 &#x27;찾을 수 없음&#x27;, &#x27;가치가 낮은 콘텐츠&#x27; 같은 메시지의 의미와 대응을 실제 경험으로 정리했습니다.</p>
+      <p class="card-date"><time datetime="2026-12-16">2026.12.16</time></p>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/dev/content-seo-basics/">
+    <div class="card-img"><img src="/images/blog/sky-001-sm.webp" srcset="/images/blog/sky-001-sm.webp 900w, /images/blog/sky-001.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="1500" alt="콘텐츠 사이트 SEO 기본기: 검색엔진이 좋아하는 페이지의 조건" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">개발노트</p>
+      <h3>콘텐츠 사이트 SEO 기본기: 검색엔진이 좋아하는 페이지의 조건</h3>
+      <p class="card-desc">제목과 URL 구조, 내부 링크, 이미지 최적화, 페이지 속도, 작성자 정보까지. 회사 사이트를 콘텐츠 사이트로 바꾸며 적용한 온페이지 SEO 항목을 정리했습니다.</p>
+      <p class="card-date"><time datetime="2026-12-12">2026.12.12</time></p>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/dev/building-ad-safari/">
+    <div class="card-img"><img src="/images/blog/mountain-007-sm.webp" srcset="/images/blog/mountain-007-sm.webp 900w, /images/blog/mountain-007.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="1500" alt="AD Safari 제작기: 사진 갤러리 사이트를 가볍고 빠르게 만드는 법" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">개발노트</p>
+      <h3>AD Safari 제작기: 사진 갤러리 사이트를 가볍고 빠르게 만드는 법</h3>
+      <p class="card-desc">VIVIDAD가 운영하는 사진·영상 갤러리 AD Safari를 만들며 정한 원칙. 전시실 구성, WebP 변환, 위치 정보 제거, 짧은 영상 압축, 서버리스 배포까지 정리했습니다.</p>
+      <p class="card-date"><time datetime="2026-12-10">2026.12.10</time></p>
+    </div>
+  </a>
+</article></div></div></section>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-name">VIVIDAD Co., Ltd. <span>비비다드</span></p>
+        <p class="footer-tag">OUR EXPERIENCE YOUR SUCCESS</p>
+        <ul class="footer-office"><li><strong>서울 오피스</strong> 서울특별시 구로구 디지털로31길 12, 2층</li><li><strong>제주 오피스</strong> 제주특별자치도 제주시 한림읍 귀덕로 82, 2층</li></ul>
+      </div>
+      <nav class="footer-nav" aria-label="하단 메뉴"><ul><li><a href="/about/">회사소개</a></li><li><a href="/services/">서비스</a></li><li><a href="/insights/">인사이트</a></li><li><a href="/dev/">개발노트</a></li><li><a href="/travel/">여행</a></li><li><a href="/food/">맛집기록</a></li><li><a href="/gallery/">갤러리</a></li><li><a href="/contact/">문의</a></li><li><a href="/privacy/">개인정보처리방침</a></li></ul></nav>
+    </div>
+    <p class="photo-copyright">이 사이트의 모든 사진은 VIVIDAD가 직접 촬영한 저작물로, 무단 복제 및 사용을 금합니다.<br><span lang="en">All photographs on this site are original works by VIVIDAD. Unauthorized reproduction or use is prohibited.</span></p>
+    <div class="footer-meta">
+      <p>&copy; 2026 by VIVIDAD Co., Ltd. All rights reserved.</p>
+      <details class="family-site">
+        <summary>Family Site</summary>
+        <ul>
+          <li><a href="https://vividad.net/">VIVIDAD</a></li>
+          <li><a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

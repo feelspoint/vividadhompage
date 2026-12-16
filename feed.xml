@@ -6,20 +6,28 @@
   <description>퍼포먼스 마케팅, 웹·앱 개발, 여행과 맛집 기록</description>
   <language>ko</language>
   <item>
-    <title>회사 홈페이지를 정적 사이트로 운영하는 이유와 방법 (GitHub Pages)</title>
-    <link>https://vividad.net/dev/static-site-github-pages/</link>
-    <guid>https://vividad.net/dev/static-site-github-pages/</guid>
-    <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
-    <category>개발노트</category>
-    <description>서버 없이 HTML 파일만으로 회사 홈페이지를 운영하는 방법. GitHub Pages 배포, 도메인 연결, HTTPS, 리디렉션, 404 페이지, 문의 폼까지 실제 운영 경험을 정리했습니다.</description>
-  </item>
-  <item>
     <title>애드센스 ads.txt와 app-ads.txt 설정, 그리고 자주 만나는 상태 메시지</title>
     <link>https://vividad.net/dev/adsense-ads-txt-guide/</link>
     <guid>https://vividad.net/dev/adsense-ads-txt-guide/</guid>
     <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
     <category>개발노트</category>
     <description>애드센스 승인 과정에서 만나는 ads.txt 설정 방법과 &#x27;찾을 수 없음&#x27;, &#x27;가치가 낮은 콘텐츠&#x27; 같은 메시지의 의미와 대응을 실제 경험으로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>GEO(생성형 엔진 최적화): AI 답변에 인용되는 사이트 만들기</title>
+    <link>https://vividad.net/dev/geo-generative-engine-optimization/</link>
+    <guid>https://vividad.net/dev/geo-generative-engine-optimization/</guid>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+    <category>개발노트</category>
+    <description>ChatGPT, Perplexity, Google AI 개요처럼 AI가 답을 만들어 주는 검색이 늘고 있습니다. AI가 사이트를 정확히 이해하고 인용하게 만드는 GEO의 기본을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>콘텐츠 사이트 SEO 기본기: 검색엔진이 좋아하는 페이지의 조건</title>
+    <link>https://vividad.net/dev/content-seo-basics/</link>
+    <guid>https://vividad.net/dev/content-seo-basics/</guid>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+    <category>개발노트</category>
+    <description>제목과 URL 구조, 내부 링크, 이미지 최적화, 페이지 속도, 작성자 정보까지. 회사 사이트를 콘텐츠 사이트로 바꾸며 적용한 온페이지 SEO 항목을 정리했습니다.</description>
   </item>
   <item>
     <title>AD Safari 제작기: 사진 갤러리 사이트를 가볍고 빠르게 만드는 법</title>
@@ -108,6 +116,14 @@
     <pubDate>Mon, 27 Apr 2026 09:00:00 +0900</pubDate>
     <category>맛집기록</category>
     <description>삼겹살과 오겹살, 목살, 항정살, 소고기까지. 직접 구워 먹은 고기 사진과 함께 부위별 특징과 맛있게 굽는 요령, 곁들임 음식을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>서울 도심 산행: 관악산 연주대와 인왕산 성곽길</title>
+    <link>https://vividad.net/travel/seoul-city-hiking/</link>
+    <guid>https://vividad.net/travel/seoul-city-hiking/</guid>
+    <pubDate>Sun, 12 Apr 2026 09:00:00 +0900</pubDate>
+    <category>여행</category>
+    <description>지하철로 닿는 서울의 바위산 두 곳. 절벽 위 암자가 있는 관악산 연주대와 한양도성을 따라 오르는 인왕산 성곽길을 사진과 함께 기록했습니다.</description>
   </item>
   <item>
     <title>가을의 수원 화성 성곽길, 걸으며 만나는 200년 전의 설계</title>

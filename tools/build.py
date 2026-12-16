@@ -41,7 +41,6 @@ SITE = "https://vividad.net"
 SITE_NAME = "VIVIDAD 비비다드"
 COMPANY = "VIVIDAD Co., Ltd."
 COMPANY_KO = "비비다드"
-EMAIL = "vividad@vividad.net"
 GTM_ID = "GTM-WR3G9X2Z"
 ADSENSE = "ca-pub-6427444964110240"
 FORM_ACTION = "https://formspree.io/f/mvkgrpbe"
@@ -78,7 +77,6 @@ ORG = {
     "alternateName": ["VIVIDAD", "비비다드", "비비다드(VIVIDAD)"],
     "url": f"{SITE}/",
     "logo": f"{SITE}/images/vividad_CI_r.png",
-    "email": EMAIL,
     "slogan": "OUR EXPERIENCE YOUR SUCCESS",
     "description": "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다.",
     "address": [
@@ -87,7 +85,7 @@ ORG = {
         {"@type": "PostalAddress", "name": "Jeju Office", "streetAddress": "한림읍 귀덕로 82, 2층",
          "addressLocality": "제주시", "addressRegion": "제주특별자치도", "addressCountry": "KR"},
     ],
-    "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": EMAIL,
+    "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": f"{SITE}/contact/",
                      "availableLanguage": ["Korean", "English"]},
     "knowsAbout": ["디지털 퍼포먼스 마케팅", "앱 이용자 확보(UA)", "검색광고", "배너광고", "애드테크",
                    "웹 개발", "앱 개발", "검색엔진 최적화"],
@@ -312,7 +310,7 @@ def footer():
       <div class="footer-brand">
         <p class="footer-name">{COMPANY} <span>{COMPANY_KO}</span></p>
         <p class="footer-tag">OUR EXPERIENCE YOUR SUCCESS</p>
-        <ul class="footer-office">{offices}<li><strong>이메일</strong> <a href="mailto:{EMAIL}">{EMAIL}</a></li></ul>
+        <ul class="footer-office">{offices}</ul>
       </div>
       <nav class="footer-nav" aria-label="하단 메뉴"><ul>{links}<li><a href="/privacy/">개인정보처리방침</a></li></ul></nav>
     </div>
@@ -522,7 +520,7 @@ def build_about():
 <dl class="info">
 <dt>회사명</dt><dd>{COMPANY} (주식회사 비비다드)</dd>
 <dt>사업 분야</dt><dd>디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발, 전략적 사업 투자</dd>
-<dt>이메일</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
+<dt>문의</dt><dd><a href="/contact/">문의하기</a></dd>
 <dt>사무실</dt><dd>서울, 제주</dd>
 </dl>
 </section>
@@ -571,7 +569,7 @@ SERVICE_FAQ = [
     ("마케팅과 개발을 함께 진행하면 어떤 점이 좋나요?",
      "서비스를 만드는 단계부터 측정과 광고를 고려해 설계할 수 있습니다. 이벤트 추적, 전환 측정, 랜딩 페이지 개선을 한 팀에서 처리하므로 성과 분석과 개선이 빨라집니다."),
     ("문의는 어떻게 하나요?",
-     f"문의 페이지의 양식에 회사명, 담당자명, 이메일, 문의 내용을 남기시거나 {EMAIL}로 메일을 보내 주시면 확인 후 연락드립니다."),
+     "문의 페이지의 양식에 회사명, 담당자명, 이메일, 문의 내용을 남겨 주시면 확인 후 연락드립니다."),
 ]
 
 
@@ -658,7 +656,6 @@ def build_contact():
 </form>
 <div class="contact-info">
   <h2>연락처</h2>
-  <p>이메일 <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   <div class="offices">{offices_html()}</div>
 </div>
 </div>
@@ -700,7 +697,7 @@ def build_privacy():
 <h2>6. 개인정보의 파기</h2>
 <p>보유 기간이 끝나거나 처리 목적을 달성한 정보는 복구할 수 없는 방법으로 지체 없이 파기합니다.</p>
 <h2>7. 문의처</h2>
-<p>개인정보 관련 문의: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>개인정보 관련 문의: <a href="/contact/">문의 페이지</a></p>
 <h2>8. 방침의 변경</h2>
 <p>이 방침은 {fmt_date(PRIVACY_UPDATED)}부터 적용됩니다. 내용이 바뀌면 이 페이지에 공지합니다.</p>
 </section>"""
@@ -728,7 +725,7 @@ def build_family():
 <h2>운영 정보</h2>
 <dl class="info">
 <dt>운영사</dt><dd>{COMPANY}</dd>
-<dt>문의</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
+<dt>문의</dt><dd><a href="https://vividad.net/contact/">vividad.net/contact</a></dd>
 <dt>저작권</dt><dd>모든 사진과 영상은 VIVIDAD가 직접 촬영한 저작물입니다.</dd>
 </dl>
 </section>"""
@@ -797,7 +794,7 @@ def build_llms(posts, today):
         "## Key facts",
         f"- Company: {COMPANY} (비비다드)",
         f"- Website: {SITE}/",
-        f"- Email: {EMAIL}",
+        f"- Contact: {SITE}/contact/",
         "- Seoul Office: 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)",
         "- Jeju Office: 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)",
         "- Language: Korean",
