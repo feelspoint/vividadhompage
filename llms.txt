@@ -19,8 +19,9 @@
 ## Pages
 - [About](https://vividad.net/about/): company overview, way of working, office locations
 - [Services](https://vividad.net/services/): marketing, ad tech, web and app development, FAQ
-- [Contact](https://vividad.net/contact/): inquiry form and email
+- [Contact](https://vividad.net/contact/): inquiry form
 - [Gallery](https://vividad.net/gallery/): photographs by VIVIDAD
+- [English site](https://vividad.net/en/): company, services, gallery and contact pages in English
 - [Privacy Policy](https://vividad.net/privacy/)
 
 ## Services operated by VIVIDAD

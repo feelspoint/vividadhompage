@@ -44,7 +44,7 @@ COMPANY_KO = "비비다드"
 GTM_ID = "GTM-WR3G9X2Z"
 ADSENSE = "ca-pub-6427444964110240"
 FORM_ACTION = "https://formspree.io/f/mvkgrpbe"
-VERSION = "20261216-3"  # bump when assets/css/site.css changes
+VERSION = "20261216-4"  # bump when assets/css/site.css changes
 YEAR = 2026
 OFFICES = [
     ("서울 오피스", "서울특별시 구로구 디지털로31길 12, 2층", "2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea"),
@@ -68,6 +68,17 @@ NAV = [
     ("/gallery/", "갤러리"),
     ("/contact/", "문의"),
 ]
+
+NAV_EN = [
+    ("/en/about/", "About"),
+    ("/en/services/", "Services"),
+    ("/en/gallery/", "Gallery"),
+    ("/en/contact/", "Contact"),
+]
+# Korean page -> English counterpart (hreflang pairs)
+LANG_PAIRS = {"/": "/en/", "/about/": "/en/about/", "/services/": "/en/services/",
+              "/contact/": "/en/contact/", "/gallery/": "/en/gallery/", "/privacy/": "/en/privacy/"}
+LANG_PAIRS_REV = {v: k for k, v in LANG_PAIRS.items()}
 
 ORG_ID = f"{SITE}/#organization"
 ORG = {
@@ -231,8 +242,16 @@ def make_og(pid, name, title=None):
 
 # ---------------------------------------------------------------- templates
 def head(title, desc, path, og_image="/images/og-image.jpg", og_type="website", jsonld=None,
-         robots="index, follow, max-image-preview:large", ads=True, extra=""):
+         robots="index, follow, max-image-preview:large", ads=True, extra="", lang="ko"):
     url = SITE + path
+    ko_path = LANG_PAIRS_REV.get(path, path if path in LANG_PAIRS else None)
+    alt = ""
+    if ko_path:
+        en_path = LANG_PAIRS[ko_path]
+        alt = (f'<link rel="alternate" hreflang="ko" href="{SITE}{ko_path}">\n'
+               f'<link rel="alternate" hreflang="en" href="{SITE}{en_path}">\n'
+               f'<link rel="alternate" hreflang="x-default" href="{SITE}{ko_path}">\n')
+    locale, locale_alt = ("en_US", "ko_KR") if lang == "en" else ("ko_KR", "en_US")
     ld = ""
     if jsonld:
         ld = ('<script type="application/ld+json">'
@@ -242,7 +261,7 @@ def head(title, desc, path, og_image="/images/og-image.jpg", og_type="website", 
                f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>'
                if ads else "")
     return f"""<!DOCTYPE html>
-<html lang="ko">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -260,12 +279,14 @@ def head(title, desc, path, og_image="/images/og-image.jpg", og_type="website", 
 <meta name="author" content="{COMPANY}">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{url}">
+{alt}
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/images/vividad_CI_r.png">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE}/feed.xml">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{SITE_NAME}">
-<meta property="og:locale" content="ko_KR">
+<meta property="og:locale" content="{locale}">
+<meta property="og:locale:alternate" content="{locale_alt}">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -285,37 +306,51 @@ def head(title, desc, path, og_image="/images/og-image.jpg", og_type="website", 
 """
 
 
-def header(active=""):
+def header(active="", lang="ko", path=None):
     cur = ' aria-current="page"'
-    items = "".join(f'<li><a href="{h}"{cur if h == active else ""}>{t}</a></li>' for h, t in NAV)
+    path = path or active or "/"
+    if lang == "en":
+        nav, home, skip, label = NAV_EN, "/en/", "Skip to content", "Main menu"
+        switch = f'<a class="lang-switch" href="{LANG_PAIRS_REV.get(path, "/")}" hreflang="ko" lang="ko" title="한국어">KO</a>'
+    else:
+        nav, home, skip, label = NAV, "/", "본문 바로가기", "주요 메뉴"
+        switch = f'<a class="lang-switch" href="{LANG_PAIRS.get(path, "/en/")}" hreflang="en" lang="en" title="English">EN</a>'
+    items = "".join(f'<li><a href="{h}"{cur if h == active else ""}>{t}</a></li>' for h, t in nav)
     return f"""<body>
-<a class="skip" href="#content">본문 바로가기</a>
+<a class="skip" href="#content">{skip}</a>
 <header class="site-header">
   <div class="inner">
-    <a class="logo" href="/" aria-label="VIVIDAD 홈"><img src="/images/vividad_CI_r.png" alt="VIVIDAD 비비다드" width="360" height="254"></a>
-    <nav class="site-nav" aria-label="주요 메뉴"><ul>{items}</ul></nav>
+    <a class="logo" href="{home}" aria-label="VIVIDAD {'home' if lang == 'en' else '홈'}"><img src="/images/vividad_CI_r.png" alt="VIVIDAD" width="360" height="254"></a>
+    <nav class="site-nav" aria-label="{label}"><ul>{items}</ul></nav>
+    {switch}
   </div>
 </header>
 <main id="content">
 """
 
 
-def footer(ads=True):
-    ad = f'<div class="inner footer-ad">{coupang_block()}</div>\n{COUPANG_JS}\n' if ads else ""
-    offices = "".join(f"<li><strong>{n}</strong> {a}</li>" for n, a, _ in OFFICES)
-    links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
+def footer(ads=True, lang="ko"):
+    ad = f'<div class="inner footer-ad">{coupang_block(lang)}</div>\n{COUPANG_JS}\n' if ads else ""
+    if lang == "en":
+        offices = "".join(f"<li><strong>{n}</strong> {e}</li>" for n, e in (("Seoul", OFFICES[0][2]), ("Jeju", OFFICES[1][2])))
+        links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV_EN) + '<li><a href="/en/privacy/">Privacy</a></li><li><a href="/" lang="ko">한국어</a></li>'
+        name_ko, menu = "", "Footer menu"
+    else:
+        offices = "".join(f"<li><strong>{n}</strong> {a}</li>" for n, a, _ in OFFICES)
+        links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV) + '<li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/en/" lang="en">English</a></li>'
+        name_ko, menu = f" <span>{COMPANY_KO}</span>", "하단 메뉴"
     return f"""{ad}</main>
 <footer class="site-footer">
   <div class="inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <p class="footer-name">{COMPANY} <span>{COMPANY_KO}</span></p>
+        <p class="footer-name">{COMPANY}{name_ko}</p>
         <p class="footer-tag">OUR EXPERIENCE YOUR SUCCESS</p>
         <ul class="footer-office">{offices}</ul>
       </div>
-      <nav class="footer-nav" aria-label="하단 메뉴"><ul>{links}<li><a href="/privacy/">개인정보처리방침</a></li></ul></nav>
+      <nav class="footer-nav" aria-label="{menu}"><ul>{links}</ul></nav>
     </div>
-    <p class="photo-copyright">이 사이트의 모든 사진은 VIVIDAD가 직접 촬영한 저작물로, 무단 복제 및 사용을 금합니다.<br><span lang="en">All photographs on this site are original works by VIVIDAD. Unauthorized reproduction or use is prohibited.</span></p>
+    <p class="photo-copyright">{'All photographs on this site are original works by VIVIDAD. Unauthorized reproduction or use is prohibited.' if lang == 'en' else '이 사이트의 모든 사진은 VIVIDAD가 직접 촬영한 저작물로, 무단 복제 및 사용을 금합니다.<br><span lang="en">All photographs on this site are original works by VIVIDAD. Unauthorized reproduction or use is prohibited.</span>'}</p>
     <div class="footer-meta">
       <p>&copy; {YEAR} by {COMPANY} All rights reserved.</p>
       <details class="family-site">
@@ -358,9 +393,9 @@ def breadcrumb_ld(items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
 
-def breadcrumb_html(items):
+def breadcrumb_html(items, lang="ko"):
     parts = [f'<a href="{u}">{esc(n)}</a>' for n, u in items[:-1]] + [f'<span aria-current="page">{esc(items[-1][0])}</span>']
-    return '<nav class="breadcrumb" aria-label="현재 위치">' + " <span aria-hidden=\"true\">/</span> ".join(parts) + "</nav>"
+    return f'<nav class="breadcrumb" aria-label="{"Breadcrumb" if lang == "en" else "현재 위치"}">' + " <span aria-hidden=\"true\">/</span> ".join(parts) + "</nav>"
 
 
 def write(path, content):
@@ -497,18 +532,18 @@ def build_home(posts):
     write("/", html_s + footer())
 
 
-def simple_page(path, title, desc, h1, lead, body, ld_extra=None, active=None, og="/images/og-image.jpg", ads=True, wide=False):
-    crumbs = [("홈", "/"), (h1, path)]
+def simple_page(path, title, desc, h1, lead, body, ld_extra=None, active=None, og="/images/og-image.jpg", ads=True, wide=False, lang="ko"):
+    crumbs = [("Home", "/en/"), (h1, path)] if lang == "en" else [("홈", "/"), (h1, path)]
     ld = [{"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title, "description": desc,
-           "inLanguage": "ko-KR", "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": ORG_ID}},
+           "inLanguage": "en" if lang == "en" else "ko-KR", "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": ORG_ID}},
           breadcrumb_ld(crumbs), ORG] + (ld_extra or [])
-    html_s = head(title, desc, path, og, jsonld=ld, ads=ads) + header(active or path)
-    html_s += f"""<section class="page-head"><div class="inner">{breadcrumb_html(crumbs)}<h1>{h1}</h1><p>{lead}</p></div></section>
+    html_s = head(title, desc, path, og, jsonld=ld, ads=ads, lang=lang) + header(active or path, lang, path)
+    html_s += f"""<section class="page-head"><div class="inner">{breadcrumb_html(crumbs, lang)}<h1>{h1}</h1><p>{lead}</p></div></section>
 <div class="page-body{' wide' if wide else ''}">
 {body}
 </div>
 """
-    write(path, html_s + footer())
+    write(path, html_s + footer(lang=lang))
 
 
 def offices_html():
@@ -662,7 +697,7 @@ def build_contact():
 </div>
 </section>"""
     simple_page("/contact/", "문의 | VIVIDAD 비비다드",
-                "비비다드(VIVIDAD)에 마케팅·광고 대행, 웹·앱 개발, 제휴를 문의하세요. 이메일과 서울·제주 오피스 주소를 안내합니다.",
+                "비비다드(VIVIDAD)에 마케팅·광고 대행, 웹·앱 개발, 제휴를 문의하세요. 서울·제주 오피스 주소를 안내합니다.",
                 "문의", "마케팅 캠페인, 웹·앱 개발, 제휴에 대해 편하게 문의해 주세요.", body,
                 [{"@type": "ContactPage", "url": f"{SITE}/contact/", "name": "VIVIDAD 문의"}])
 
@@ -687,6 +722,7 @@ def build_privacy():
 <li><strong>Google Tag Manager, Google Analytics 4</strong>: 방문 통계 분석</li>
 <li><strong>Microsoft Clarity</strong>: 페이지 이용 흐름 분석(클릭, 스크롤 등)</li>
 <li><strong>Google AdSense</strong>: 광고 게재</li>
+<li><strong>쿠팡 파트너스</strong>: 상품 광고 게재</li>
 <li><strong>GitHub Pages</strong>: 사이트 호스팅</li>
 </ul>
 <h2>4. 쿠키와 광고</h2>
@@ -764,12 +800,12 @@ COUPANG = ("https://ads-partners.coupang.com/widgets.html?id=581548&template=car
            "&trackingCode=AF2928715&subId=ADSafariDSP")
 
 
-def coupang_block():
+def coupang_block(lang="ko"):
     # The widget renders at whatever width/height is in its URL, so the script sizes it to the column.
-    return f"""<aside class="coupang" aria-label="광고">
-<p class="ad-label">광고</p>
+    return f"""<aside class="coupang" aria-label="{'Advertisement' if lang == 'en' else '광고'}">
+<p class="ad-label">{'AD' if lang == 'en' else '광고'}</p>
 <div class="coupang-frame" data-src="{COUPANG}"></div>
-<p class="ad-note">이 영역은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p class="ad-note">{'This area is part of the Coupang Partners program, and we may earn a commission from it.' if lang == 'en' else '이 영역은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'}</p>
 </aside>"""
 
 
@@ -828,13 +864,7 @@ def gallery_photos(posts):
 
 
 def build_gallery(posts):
-    sel = "".join(
-        f'<a class="g-item lb" href="/images/fulls/{n}.jpg" data-caption="{esc(t)} · {esc(pl)}">'
-        f'<img src="/images/thumbs/{n}.jpg" srcset="/images/thumbs/{n}.jpg 360w, /images/fulls/{n}.jpg 1200w" '
-        f'sizes="(min-width: 960px) 270px, (min-width: 600px) 30vw, 50vw" width="360" height="225" '
-        f'alt="{esc(t)}, {esc(pl)} - VIVIDAD 사진" loading="lazy" decoding="async">'
-        f'<span class="g-cap"><strong>{esc(t)}</strong>{esc(pl)}</span></a>'
-        for n, t, pl in SELECTION)
+    sel = selection_html(SELECTION, "VIVIDAD 사진")
     photos = gallery_photos(posts)
     rooms, chips = [], []
     for key, name, prefixes in GALLERY_ROOMS:
@@ -871,6 +901,285 @@ def build_gallery(posts):
                 body, ld_extra=ld, wide=True)
 
 
+# ---------------------------------------------------------------- English pages
+SELECTION_EN = [
+    ("01", "Silver Grass", "Sangumburi Crater, Jeju"),
+    ("02", "'HELLO JEJU' Photo Zone", "Jeju International Airport"),
+    ("03", "Eaves and Dancheong", "Gwandeokjeong Pavilion, Jeju"),
+    ("04", "Sinpungru Gate", "Hwaseong Haenggung Palace, Suwon"),
+    ("05", "Peach Blossom", "Namwon-eup, Jeju"),
+    ("06", "Sunset", "Sinchang Windmill Coast, Jeju"),
+    ("07", "Royal Portrait Museum", "Gyeonggijeon, Jeonju"),
+    ("08", "Gwakji Beach", "Aewol, Jeju"),
+    ("09", "Pensive Bodhisattvas", "Room of Quiet Contemplation, National Museum of Korea"),
+    ("10", "Gold Crown of Hwangnamdaechong", "Silla Gallery, National Museum of Korea"),
+    ("11", "Busan Station", "Busan Station Plaza, Busan"),
+    ("12", "Gwangan Bridge", "Gwangalli Beach, Busan"),
+]
+
+
+def selection_html(items, alt_suffix):
+    return "".join(
+        f'<a class="g-item lb" href="/images/fulls/{n}.jpg" data-caption="{esc(t)} · {esc(pl)}">'
+        f'<img src="/images/thumbs/{n}.jpg" srcset="/images/thumbs/{n}.jpg 360w, /images/fulls/{n}.jpg 1200w" '
+        f'sizes="(min-width: 960px) 270px, (min-width: 600px) 30vw, 50vw" width="360" height="225" '
+        f'alt="{esc(t)}, {esc(pl)} - {alt_suffix}" loading="lazy" decoding="async">'
+        f'<span class="g-cap"><strong>{esc(t)}</strong>{esc(pl)}</span></a>'
+        for n, t, pl in items)
+
+
+def offices_html_en():
+    return ('<div class="office"><h3>Seoul Office</h3><p>' + OFFICES[0][2] + '</p></div>'
+            '<div class="office"><h3>Jeju Office</h3><p>' + OFFICES[1][2] + '</p></div>')
+
+
+SERVICE_FAQ_EN = [
+    ("What does VIVIDAD do?",
+     "VIVIDAD provides digital performance marketing (campaign and media management, mobile app user acquisition, search ads, display ads, shopping search optimization, viral marketing and out-of-home advertising), ad tech solutions, and web and app development and operation."),
+    ("Can we hire you only for a website or an app?",
+     "Yes. We plan, design, build and launch websites and mobile apps. If needed, we also set up analytics, ad integrations and search optimization so the service is ready to operate."),
+    ("Why combine marketing and development?",
+     "Measurement and advertising can be designed in from the start. Event tracking, conversion measurement and landing page improvements are handled by one team, so analysis and improvement move faster."),
+    ("Do you work with clients outside Korea?",
+     "Yes. We are based in Seoul and Jeju and can communicate in Korean and English. We are especially helpful to companies that want to reach users in Korea."),
+    ("How do we get in touch?",
+     "Send us the inquiry form on the contact page with your company, name, email and message. We will get back to you."),
+]
+
+
+def build_en(posts):
+    # Home
+    hero = "sea-001"
+    latest = posts[:3]
+    strip_ids = ["sky-005", "nature-004", "heritage-002", "sea-012", "mountain-007", "sky-002"]
+    strip = "".join(f'<a href="/en/gallery/">{img_tag(g, "Photograph by VIVIDAD", "(min-width: 960px) 16vw, 33vw")}</a>' for g in strip_ids)
+    ld = [ORG,
+          {"@type": "WebSite", "@id": f"{SITE}/en/#website", "url": f"{SITE}/en/", "name": "VIVIDAD",
+           "inLanguage": "en", "publisher": {"@id": ORG_ID}},
+          {"@type": "WebPage", "@id": f"{SITE}/en/", "url": f"{SITE}/en/", "name": "VIVIDAD | Performance marketing, ad tech, web & app development",
+           "inLanguage": "en", "about": {"@id": ORG_ID}}]
+    html_s = head("VIVIDAD | Performance Marketing, Ad Tech, Web & App Development",
+                  "VIVIDAD is a Korean digital company working in performance marketing, ad tech, and web and app development, with offices in Seoul and Jeju.",
+                  "/en/", "/images/og-image.jpg", jsonld=ld, lang="en")
+    html_s += header("/en/", "en", "/en/")
+    html_s += f"""<section class="hero">
+  <div class="hero-img">{img_tag(hero, "The sea of Jeju", "100vw", lazy=False)}</div>
+  <div class="hero-text inner">
+    <p class="eyebrow">OUR EXPERIENCE YOUR SUCCESS</p>
+    <h1>Your digital partner<br>for growth in Korea</h1>
+    <p>Performance marketing, ad tech, and web and app development. We build and run our own services, and bring that experience to yours.</p>
+    <p class="hero-actions"><a class="btn" href="/en/services/">Our services</a><a class="btn ghost" href="/en/contact/">Contact us</a></p>
+  </div>
+</section>
+<section class="section"><div class="inner">
+  <h2 class="section-title">What we do</h2>
+  <div class="pillars">
+    <a class="pillar" href="/en/services/#marketing"><span>01</span><h3>Performance marketing</h3><p>From KPI planning to campaign management and mobile app user acquisition, we run campaigns focused on results.</p></a>
+    <a class="pillar" href="/en/services/#adtech"><span>02</span><h3>Ad tech</h3><p>Our own ad tech platform and a range of marketing solutions help campaigns perform better.</p></a>
+    <a class="pillar" href="/en/services/#development"><span>03</span><h3>Web &amp; app development</h3><p>We plan and build websites and apps, then connect analytics, ads and search optimization to run them.</p></a>
+  </div>
+</div></section>
+<section class="section"><div class="inner">
+<div class="section-row"><div><h2 class="section-title">From our journal</h2><p class="section-desc">Notes on marketing, development, travel and food. The journal is written in Korean.</p></div><a class="more" href="/" lang="ko">Visit the journal →</a></div>
+<div class="cards" lang="ko">{''.join(card(p) for p in latest)}</div></div></section>
+<section class="section gallery-strip"><div class="inner">
+<div class="section-row"><div><h2 class="section-title">Gallery</h2><p class="section-desc">Photographs taken by VIVIDAD in Jeju and across Korea.</p></div><a class="more" href="/en/gallery/">View the gallery →</a></div>
+<div class="strip">{strip}</div></div></section>
+<section class="section cta-band"><div class="inner">
+<h2>Have a project in mind?</h2><p>Marketing campaigns, web and app development, and partnerships are all welcome.</p>
+<p><a class="btn" href="/en/contact/">Contact us</a></p></div></section>
+"""
+    write("/en/", html_s + footer(lang="en"))
+
+    # About
+    body = f"""<section class="block">
+<h2>Company overview</h2>
+<dl class="info">
+<dt>Company</dt><dd>{COMPANY}</dd>
+<dt>Business</dt><dd>Digital performance marketing, ad tech, web and app development, strategic investment</dd>
+<dt>Offices</dt><dd>Seoul and Jeju, Republic of Korea</dd>
+<dt>Contact</dt><dd><a href="/en/contact/">Inquiry form</a></dd>
+</dl>
+</section>
+<section class="block">
+<h2>Why we work</h2>
+<p class="quote">OUR EXPERIENCE YOUR SUCCESS</p>
+<p>The digital market changes quickly. New media and ad products keep appearing, and the way people use services keeps shifting. With a deep understanding of digital marketing and the technology behind it, VIVIDAD helps find the most realistic path to your goals.</p>
+<p>We value dependable execution over flashy proposals. People with hands-on experience in each area of advertising design campaigns around your situation, and the lessons we learn from running our own technology and services go back into your results.</p>
+</section>
+<section class="block">
+<h2>What we do</h2>
+<div class="grid3">
+<div><h3>Performance marketing</h3><p>Campaign and media management, mobile app user acquisition (UA), search ads, display ads, shopping search optimization, viral marketing and out-of-home (OOH) advertising.</p></div>
+<div><h3>Ad tech</h3><p>We develop and operate our own ad tech platform and use a range of marketing solutions in our campaigns.</p></div>
+<div><h3>Web &amp; app development</h3><p>We plan and build websites and apps, and set up the analytics, ad integrations and search optimization they need to operate.</p></div>
+</div>
+<p><a class="text-link" href="/en/services/">See our services →</a></p>
+</section>
+<section class="block">
+<h2>How we work</h2>
+<ol class="steps">
+<li><strong>Set goals</strong> We define KPIs based on experience and make a plan that can be achieved.</li>
+<li><strong>Plan and propose</strong> We design media, creatives, schedule and budget to fit your brand and service.</li>
+<li><strong>Run and optimize</strong> We follow clear processes for each task and keep improving with data.</li>
+<li><strong>Report and next steps</strong> We share results openly and apply what we learned to the next campaign.</li>
+</ol>
+</section>
+<section class="block">
+<h2>Services we run ourselves</h2>
+<p>Besides client work, VIVIDAD plans, builds and runs its own services. One of them is <a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a>, an online gallery of photographs and short films that VIVIDAD has taken in Jeju and across Korea.</p>
+</section>
+<section class="block" id="location">
+<h2>Offices</h2>
+<div class="offices">{offices_html_en()}</div>
+</section>"""
+    simple_page("/en/about/", "About | VIVIDAD",
+                "VIVIDAD is a Korean digital company in performance marketing, ad tech, and web and app development. Company overview, way of working, and our Seoul and Jeju offices.",
+                "About VIVIDAD", "A company that creates results with digital performance marketing and technology.", body, lang="en")
+
+    # Services
+    faq = "".join(f'<div class="faq-item"><h3>{q}</h3><p>{esc(a)}</p></div>' for q, a in SERVICE_FAQ_EN)
+    body = f"""<section class="block" id="marketing">
+<p class="eyebrow">01</p>
+<h2>Digital performance marketing</h2>
+<p>We work with you from goal setting to operation and analysis so that ad spend turns into results. We design a media mix that fits your situation and budget, and keep optimizing with data.</p>
+<div class="grid3">
+<div><h3>Campaign &amp; media management</h3><p>KPI setting, campaign planning, media buying and operation, and performance reports across the whole campaign.</p></div>
+<div><h3>App user acquisition</h3><p>Campaigns aimed at installs, sign-ups and purchases, managing cost per install together with retention.</p></div>
+<div><h3>Search ads</h3><p>Keyword structure, ad copy, bidding and budget management that turn searchers into customers.</p></div>
+<div><h3>Display ads</h3><p>Targeting, placements and creative testing to balance reach and conversion.</p></div>
+<div><h3>Shopping search optimization</h3><p>Product names, categories and details organized to show up better in Korean shopping search, including Naver Smart Store.</p></div>
+<div><h3>Viral &amp; out-of-home</h3><p>Content-driven viral marketing and out-of-home media that support awareness for online campaigns.</p></div>
+</div>
+</section>
+<section class="block" id="adtech">
+<p class="eyebrow">02</p>
+<h2>Ad tech</h2>
+<p>VIVIDAD develops and operates its own ad tech platform. Because we work directly with the technology behind ad delivery and measurement, we can fill the gaps that media platforms leave and run campaigns more precisely.</p>
+<ul class="checks">
+<li>Campaign measurement and data integration</li>
+<li>Automation of ad placements and media operation</li>
+<li>Integration with external marketing solutions</li>
+</ul>
+</section>
+<section class="block" id="development">
+<p class="eyebrow">03</p>
+<h2>Web &amp; app development</h2>
+<p>We plan and build websites and mobile apps. We don't stop at launch: the features you need for operation and marketing are designed in from the start.</p>
+<div class="grid3">
+<div><h3>Websites</h3><p>Company sites, brand and campaign sites, and content sites that are fast and light, built mobile-first and ready for search.</p></div>
+<div><h3>Mobile apps</h3><p>From service planning to app development, store release and ongoing updates.</p></div>
+<div><h3>Analytics &amp; ads setup</h3><p>GA4, Google Tag Manager and Microsoft Clarity for analytics, and AdSense and AdMob for monetization.</p></div>
+<div><h3>Search &amp; AI search</h3><p>Google and Naver search registration, sitemaps, structured data and llms.txt, so search engines and AI search understand your content.</p></div>
+<div><h3>Image &amp; performance</h3><p>Photos and video converted for the web, and pages tuned to open quickly.</p></div>
+<div><h3>Deployment &amp; maintenance</h3><p>Reliable deployment on static hosting and serverless platforms, and help with issues that come up in operation.</p></div>
+</div>
+</section>
+<section class="block">
+<h2>Process</h2>
+<ol class="steps">
+<li><strong>Consultation</strong> We listen to your goals, schedule, budget and current situation.</li>
+<li><strong>Proposal</strong> We propose the scope, approach, schedule and cost.</li>
+<li><strong>Execution</strong> We run the campaign or build the product and share progress along the way.</li>
+<li><strong>Improvement</strong> We decide the next steps together based on data.</li>
+</ol>
+</section>
+<section class="block">
+<h2>Frequently asked questions</h2>
+{faq}
+</section>
+<section class="block center">
+<p><a class="btn" href="/en/contact/">Start a project</a></p>
+</section>"""
+    faq_ld = {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SERVICE_FAQ_EN]}
+    simple_page("/en/services/", "Services | Performance Marketing, Ad Tech, Web & App Development | VIVIDAD",
+                "VIVIDAD services: campaign management, mobile app user acquisition, search and display ads, ad tech, and website and mobile app development in Korea.",
+                "Services", "One team that handles both marketing and technology, from goal setting to operation.", body, [faq_ld], lang="en")
+
+    # Contact
+    body = f"""<section class="block">
+<div class="contact-grid">
+<form class="form" action="{FORM_ACTION}" method="post">
+  <h2>Partnership &amp; project inquiry</h2>
+  <input type="hidden" name="language" value="English">
+  <label for="f-company">Company</label><input id="f-company" name="company" required>
+  <label for="f-name">Name</label><input id="f-name" name="name" required>
+  <label for="f-email">Email</label><input id="f-email" type="email" name="email" required>
+  <label for="f-type">Inquiry type</label>
+  <select id="f-type" name="type"><option>Marketing &amp; advertising</option><option>Web &amp; app development</option><option>Ad tech &amp; partnership</option><option>Other</option></select>
+  <label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="6" required></textarea>
+  <p class="form-note">We use your information only to reply to your inquiry. See our <a href="/en/privacy/">privacy policy</a>.</p>
+  <button class="btn" type="submit">Send</button>
+</form>
+<div class="contact-info">
+  <h2>Offices</h2>
+  <div class="offices">{offices_html_en()}</div>
+  <p class="form-note">We reply in Korean or English.</p>
+</div>
+</div>
+</section>"""
+    simple_page("/en/contact/", "Contact | VIVIDAD",
+                "Contact VIVIDAD about marketing and advertising, web and app development, or partnerships. Offices in Seoul and Jeju, Korea.",
+                "Contact", "Tell us about your marketing campaign, web or app project, or partnership idea.", body,
+                [{"@type": "ContactPage", "url": f"{SITE}/en/contact/", "name": "Contact VIVIDAD", "inLanguage": "en"}], lang="en")
+
+    # Gallery
+    images = [{"@type": "ImageObject", "contentUrl": f"{SITE}/images/fulls/{n}.jpg",
+               "thumbnailUrl": f"{SITE}/images/thumbs/{n}.jpg", "name": t,
+               "contentLocation": {"@type": "Place", "name": pl}, "creator": {"@id": ORG_ID}} for n, t, pl in SELECTION_EN]
+    body = f"""<section class="block">
+<div class="section-row"><div><h2>Selection</h2><p class="section-desc">Twelve photographs chosen by VIVIDAD. Tap a photo to see it larger.</p></div></div>
+<div class="g-grid">{selection_html(SELECTION_EN, "photograph by VIVIDAD")}</div>
+</section>
+<section class="block g-more">
+<p>More photographs, grouped by sea, mountains, forest and sky, heritage and food, are in the <a href="/gallery/" lang="ko">Korean gallery</a>. For photographs and short films with English captions, visit <a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a>, VIVIDAD's online gallery.</p>
+</section>
+{LIGHTBOX_JS.replace('사진 크게 보기', 'Photo viewer').replace('"닫기"', '"Close"').replace('"이전 사진"', '"Previous photo"').replace('"다음 사진"', '"Next photo"')}"""
+    simple_page("/en/gallery/", "Gallery | VIVIDAD",
+                "Photographs taken by VIVIDAD in Jeju, Seoul, Busan and across Korea.",
+                "Gallery", "Photographs taken by VIVIDAD in Jeju and across Korea.", body,
+                [{"@type": "ImageGallery", "@id": f"{SITE}/en/gallery/#gallery", "name": "VIVIDAD Gallery",
+                  "creator": {"@id": ORG_ID}, "associatedMedia": images}], lang="en", wide=True)
+
+    # Privacy
+    body = f"""<section class="block prose">
+<p>{COMPANY} ("the Company") values the personal information of people who use vividad.net ("the Site") and complies with the Personal Information Protection Act of Korea and related laws. This policy explains what information the Site processes and how.</p>
+<h2>1. Information we collect and why</h2>
+<ul>
+<li><strong>Inquiry form</strong>: company, name, email, inquiry type and message. Used only to review and reply to your inquiry.</li>
+<li><strong>Automatically collected information</strong>: pages visited, time of visit, browser and device information, cookies and other usage records. Used for statistics, improving the Site, and showing ads.</li>
+</ul>
+<h2>2. Retention</h2>
+<p>Inquiry information is kept for one year after we reply and then deleted. Information that the law requires us to keep is kept for the required period.</p>
+<h2>3. Third-party services</h2>
+<p>We use the following services to run the Site. Each service processes information under its own privacy policy.</p>
+<ul>
+<li><strong>Formspree</strong>: sending and delivering the inquiry form</li>
+<li><strong>Google Tag Manager, Google Analytics 4</strong>: visitor statistics</li>
+<li><strong>Microsoft Clarity</strong>: usage analysis such as clicks and scrolling</li>
+<li><strong>Google AdSense</strong>: advertising</li>
+<li><strong>Coupang Partners</strong>: product advertising</li>
+<li><strong>GitHub Pages</strong>: hosting</li>
+</ul>
+<h2>4. Cookies and advertising</h2>
+<p>The Site uses cookies for statistics and advertising. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.</p>
+<p>You may opt out of personalized advertising in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>, and opt out of third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. You can also refuse cookies in your browser settings, though some features may not work.</p>
+<p>See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from partner sites</a>. Microsoft Clarity processes data under the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.</p>
+<h2>5. Your rights</h2>
+<p>You may ask to access, correct, delete or stop the processing of your personal information at any time. Contact us and we will handle your request without delay.</p>
+<h2>6. Deletion</h2>
+<p>Information whose retention period has ended or whose purpose has been fulfilled is deleted without delay in a way that cannot be recovered.</p>
+<h2>7. Contact</h2>
+<p>Privacy inquiries: <a href="/en/contact/">contact page</a></p>
+<h2>8. Changes</h2>
+<p>This policy is effective from {PRIVACY_UPDATED}. If it changes, we will post the update on this page. The <a href="/privacy/" lang="ko">Korean version</a> prevails if the two differ.</p>
+</section>"""
+    simple_page("/en/privacy/", "Privacy Policy | VIVIDAD",
+                "Privacy policy of the VIVIDAD website: information collected, purposes, cookies and advertising (Google AdSense), and analytics tools.",
+                "Privacy Policy", f"Effective {PRIVACY_UPDATED}", body, active="/en/privacy/", lang="en")
+
+
 def build_404():
     html_s = head("페이지를 찾을 수 없습니다 | VIVIDAD 비비다드", "요청하신 페이지를 찾을 수 없습니다.", "/404.html",
                   robots="noindex, follow", ads=False) + header()
@@ -885,6 +1194,7 @@ def build_404():
 def build_sitemap(posts, today):
     urls = [("/", today), ("/about/", today), ("/services/", today), ("/contact/", today), ("/privacy/", PRIVACY_UPDATED),
             ("/gallery/", today), ("/family/", today)]
+    urls += [(LANG_PAIRS[k], PRIVACY_UPDATED if k == "/privacy/" else today) for k in LANG_PAIRS]
     urls += [(f"/{c}/", today) for c in CATEGORIES]
     urls += [(p["url"], p.get("updated", p["date"])) for p in posts]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -942,8 +1252,9 @@ def build_llms(posts, today):
         "## Pages",
         f"- [About]({SITE}/about/): company overview, way of working, office locations",
         f"- [Services]({SITE}/services/): marketing, ad tech, web and app development, FAQ",
-        f"- [Contact]({SITE}/contact/): inquiry form and email",
+        f"- [Contact]({SITE}/contact/): inquiry form",
         f"- [Gallery]({SITE}/gallery/): photographs by VIVIDAD",
+        f"- [English site]({SITE}/en/): company, services, gallery and contact pages in English",
         f"- [Privacy Policy]({SITE}/privacy/)",
         "",
         "## Services operated by VIVIDAD",
@@ -999,6 +1310,7 @@ def main():
     build_privacy()
     build_family()
     build_gallery(posts)
+    build_en(posts)
     build_404()
     build_sitemap(posts, today)
     build_feed(posts)
