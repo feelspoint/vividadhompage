@@ -1,7 +1,8 @@
 ---
 title: Google 태그 관리자(GTM) 하나로 GA4와 Clarity 관리하기
 description: 사이트에 직접 넣었던 Google Analytics와 Microsoft Clarity 코드를 태그 관리자로 옮긴 과정. 순서, 설정 방법, 중복 측정을 피하는 요령을 정리했습니다.
-date: 2026-12-16
+date: 2026-12-02
+updated: 2026-12-16
 category: dev
 cover: city-007
 tags: GTM, 태그관리자, GA4, Clarity, 웹분석

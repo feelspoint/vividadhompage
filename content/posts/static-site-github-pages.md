@@ -2,6 +2,7 @@
 title: 회사 홈페이지를 정적 사이트로 운영하는 이유와 방법 (GitHub Pages)
 description: 서버 없이 HTML 파일만으로 회사 홈페이지를 운영하는 방법. GitHub Pages 배포, 도메인 연결, HTTPS, 리디렉션, 404 페이지, 문의 폼까지 실제 운영 경험을 정리했습니다.
 date: 2026-12-16
+updated: 2026-12-16
 category: dev
 cover: mountain-006
 tags: 정적사이트, GitHubPages, 웹개발, 홈페이지제작, HTTPS

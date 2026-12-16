@@ -2,6 +2,7 @@
 title: 애드센스 ads.txt와 app-ads.txt 설정, 그리고 자주 만나는 상태 메시지
 description: 애드센스 승인 과정에서 만나는 ads.txt 설정 방법과 '찾을 수 없음', '가치가 낮은 콘텐츠' 같은 메시지의 의미와 대응을 실제 경험으로 정리했습니다.
 date: 2026-12-16
+updated: 2026-12-16
 category: dev
 cover: sky-006
 tags: 애드센스, AdSense, adstxt, AdMob, 웹사이트수익화

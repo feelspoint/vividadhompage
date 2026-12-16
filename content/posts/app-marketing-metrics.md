@@ -1,7 +1,8 @@
 ---
 title: 앱 마케팅 성과 지표 정리: CPI, ROAS, 리텐션을 함께 봐야 하는 이유
 description: 앱 광고를 운영할 때 가장 자주 보는 CPI, CPA, ROAS, LTV, 리텐션의 뜻과 계산법, 그리고 지표를 함께 읽는 방법을 정리했습니다.
-date: 2026-12-16
+date: 2026-06-12
+updated: 2026-12-16
 category: insights
 cover: city-005
 tags: 앱마케팅, UA, CPI, ROAS, 리텐션, 퍼포먼스마케팅

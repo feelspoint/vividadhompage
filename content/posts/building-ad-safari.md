@@ -1,7 +1,8 @@
 ---
 title: AD Safari 제작기: 사진 갤러리 사이트를 가볍고 빠르게 만드는 법
 description: VIVIDAD가 운영하는 사진·영상 갤러리 AD Safari를 만들며 정한 원칙. 전시실 구성, WebP 변환, 위치 정보 제거, 짧은 영상 압축, 서버리스 배포까지 정리했습니다.
-date: 2026-12-16
+date: 2026-12-10
+updated: 2026-12-16
 category: dev
 cover: mountain-007
 tags: ADSafari, 사진갤러리, WebP, 이미지최적화, 웹개발

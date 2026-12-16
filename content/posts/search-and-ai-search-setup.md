@@ -1,7 +1,8 @@
 ---
 title: 구글·네이버 검색 등록부터 AI 검색 대응까지: 새 사이트 체크리스트
 description: Search Console과 네이버 서치어드바이저 등록, 사이트맵 제출, 구조화 데이터, 리디렉션 보고서 읽는 법, llms.txt까지. 새 사이트를 검색에 노출시키는 과정을 정리했습니다.
-date: 2026-12-16
+date: 2026-11-27
+updated: 2026-12-16
 category: dev
 cover: nature-010
 tags: SEO, GEO, 서치콘솔, 네이버서치어드바이저, 사이트맵, llms.txt
