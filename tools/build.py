@@ -47,8 +47,8 @@ FORM_ACTION = "https://formspree.io/f/mvkgrpbe"
 VERSION = "20261216-3"  # bump when assets/css/site.css changes
 YEAR = 2026
 OFFICES = [
-    ("서울 오피스", "서울특별시 구로구 디지털로31길 12, 2층", "2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea"),
-    ("제주 오피스", "제주특별자치도 제주시 한림읍 귀덕로 82, 2층", "2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do, Republic of Korea"),
+    ("제주도 본사", "제주특별자치도 제주시 한림읍 귀덕로 82, 2층", "2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do, Republic of Korea"),
+    ("서울 사무소", "서울특별시 구로구 디지털로31길 12, 2층", "2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea"),
 ]
 
 CATEGORIES = {
@@ -80,10 +80,10 @@ ORG = {
     "slogan": "OUR EXPERIENCE YOUR SUCCESS",
     "description": "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다.",
     "address": [
-        {"@type": "PostalAddress", "name": "Seoul Office", "streetAddress": "디지털로31길 12, 2층",
-         "addressLocality": "구로구", "addressRegion": "서울특별시", "addressCountry": "KR"},
-        {"@type": "PostalAddress", "name": "Jeju Office", "streetAddress": "한림읍 귀덕로 82, 2층",
+        {"@type": "PostalAddress", "name": "Jeju Head Office (제주도 본사)", "streetAddress": "한림읍 귀덕로 82, 2층",
          "addressLocality": "제주시", "addressRegion": "제주특별자치도", "addressCountry": "KR"},
+        {"@type": "PostalAddress", "name": "Seoul Branch Office (서울 사무소)", "streetAddress": "디지털로31길 12, 2층",
+         "addressLocality": "구로구", "addressRegion": "서울특별시", "addressCountry": "KR"},
     ],
     "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": f"{SITE}/contact/",
                      "availableLanguage": ["Korean", "English"]},
@@ -558,7 +558,7 @@ def build_about():
 <div class="offices">{offices_html()}</div>
 </section>"""
     simple_page("/about/", "회사소개 | VIVIDAD 비비다드",
-                "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다. 회사 개요와 일하는 방식, 서울·제주 오피스 위치를 안내합니다.",
+                "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다. 회사 개요와 일하는 방식, 제주도 본사와 서울 사무소 위치를 안내합니다.",
                 "회사소개", "디지털 퍼포먼스 마케팅과 기술로 성과를 만드는 회사, 비비다드입니다.", body)
 
 
@@ -662,7 +662,7 @@ def build_contact():
 </div>
 </section>"""
     simple_page("/contact/", "문의 | VIVIDAD 비비다드",
-                "비비다드(VIVIDAD)에 마케팅·광고 대행, 웹·앱 개발, 제휴를 문의하세요. 이메일과 서울·제주 오피스 주소를 안내합니다.",
+                "비비다드(VIVIDAD)에 마케팅·광고 대행, 웹·앱 개발, 제휴를 문의하세요. 이메일과 제주도 본사와 서울 사무소 주소를 안내합니다.",
                 "문의", "마케팅 캠페인, 웹·앱 개발, 제휴에 대해 편하게 문의해 주세요.", body,
                 [{"@type": "ContactPage", "url": f"{SITE}/contact/", "name": "VIVIDAD 문의"}])
 
@@ -929,8 +929,8 @@ def build_llms(posts, today):
         f"- Company: {COMPANY} (비비다드)",
         f"- Website: {SITE}/",
         f"- Contact: {SITE}/contact/",
-        "- Seoul Office: 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)",
-        "- Jeju Office: 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)",
+        "- Head Office (제주도 본사): 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)",
+        "- Seoul Branch Office (서울 사무소): 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)",
         "- Language: Korean",
         "",
         "## Business",
