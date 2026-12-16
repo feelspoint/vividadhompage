@@ -6,8 +6,8 @@
 - Company: VIVIDAD Co., Ltd. (비비다드)
 - Website: https://vividad.net/
 - Contact: https://vividad.net/contact/
-- Seoul Office: 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)
-- Jeju Office: 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)
+- Jeju Headquarters (제주도 본사): 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)
+- Seoul Office (서울 사무소): 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)
 - Language: Korean
 
 ## Business

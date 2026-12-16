@@ -47,8 +47,8 @@ FORM_ACTION = "https://formspree.io/f/mvkgrpbe"
 VERSION = "20261216-4"  # bump when assets/css/site.css changes
 YEAR = 2026
 OFFICES = [
-    ("서울 오피스", "서울특별시 구로구 디지털로31길 12, 2층", "2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea"),
-    ("제주 오피스", "제주특별자치도 제주시 한림읍 귀덕로 82, 2층", "2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do, Republic of Korea"),
+    ("제주도 본사", "제주특별자치도 제주시 한림읍 귀덕로 82, 2층", "2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do, Republic of Korea"),
+    ("서울 사무소", "서울특별시 구로구 디지털로31길 12, 2층", "2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea"),
 ]
 
 CATEGORIES = {
@@ -91,9 +91,9 @@ ORG = {
     "slogan": "OUR EXPERIENCE YOUR SUCCESS",
     "description": "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다.",
     "address": [
-        {"@type": "PostalAddress", "name": "Seoul Office", "streetAddress": "디지털로31길 12, 2층",
+        {"@type": "PostalAddress", "name": "Seoul Office (서울 사무소)", "streetAddress": "디지털로31길 12, 2층",
          "addressLocality": "구로구", "addressRegion": "서울특별시", "addressCountry": "KR"},
-        {"@type": "PostalAddress", "name": "Jeju Office", "streetAddress": "한림읍 귀덕로 82, 2층",
+        {"@type": "PostalAddress", "name": "Jeju Headquarters (제주도 본사)", "streetAddress": "한림읍 귀덕로 82, 2층",
          "addressLocality": "제주시", "addressRegion": "제주특별자치도", "addressCountry": "KR"},
     ],
     "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": f"{SITE}/contact/",
@@ -332,7 +332,7 @@ def header(active="", lang="ko", path=None):
 def footer(ads=True, lang="ko"):
     ad = f'<div class="inner footer-ad">{coupang_block(lang)}</div>\n{COUPANG_JS}\n' if ads else ""
     if lang == "en":
-        offices = "".join(f"<li><strong>{n}</strong> {e}</li>" for n, e in (("Seoul", OFFICES[0][2]), ("Jeju", OFFICES[1][2])))
+        offices = "".join(f"<li><strong>{n}</strong> {e}</li>" for n, e in (("Jeju HQ", OFFICES[0][2]), ("Seoul Office", OFFICES[1][2])))
         links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV_EN) + '<li><a href="/en/privacy/">Privacy</a></li><li><a href="/" lang="ko">한국어</a></li>'
         name_ko, menu = "", "Footer menu"
     else:
@@ -557,7 +557,8 @@ def build_about():
 <dt>회사명</dt><dd>{COMPANY} (주식회사 비비다드)</dd>
 <dt>사업 분야</dt><dd>디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발, 전략적 사업 투자</dd>
 <dt>문의</dt><dd><a href="/contact/">문의하기</a></dd>
-<dt>사무실</dt><dd>서울, 제주</dd>
+<dt>본사</dt><dd>제주도 본사</dd>
+<dt>사무소</dt><dd>서울 사무소</dd>
 </dl>
 </section>
 <section class="block">
@@ -593,7 +594,7 @@ def build_about():
 <div class="offices">{offices_html()}</div>
 </section>"""
     simple_page("/about/", "회사소개 | VIVIDAD 비비다드",
-                "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다. 회사 개요와 일하는 방식, 서울·제주 오피스 위치를 안내합니다.",
+                "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다. 회사 개요와 일하는 방식, 제주도 본사와 서울 사무소 위치를 안내합니다.",
                 "회사소개", "디지털 퍼포먼스 마케팅과 기술로 성과를 만드는 회사, 비비다드입니다.", body)
 
 
@@ -697,7 +698,7 @@ def build_contact():
 </div>
 </section>"""
     simple_page("/contact/", "문의 | VIVIDAD 비비다드",
-                "비비다드(VIVIDAD)에 마케팅·광고 대행, 웹·앱 개발, 제휴를 문의하세요. 서울·제주 오피스 주소를 안내합니다.",
+                "비비다드(VIVIDAD)에 마케팅·광고 대행, 웹·앱 개발, 제휴를 문의하세요. 제주도 본사와 서울 사무소 주소를 안내합니다.",
                 "문의", "마케팅 캠페인, 웹·앱 개발, 제휴에 대해 편하게 문의해 주세요.", body,
                 [{"@type": "ContactPage", "url": f"{SITE}/contact/", "name": "VIVIDAD 문의"}])
 
@@ -929,8 +930,8 @@ def selection_html(items, alt_suffix):
 
 
 def offices_html_en():
-    return ('<div class="office"><h3>Seoul Office</h3><p>' + OFFICES[0][2] + '</p></div>'
-            '<div class="office"><h3>Jeju Office</h3><p>' + OFFICES[1][2] + '</p></div>')
+    return ('<div class="office"><h3>Jeju Headquarters</h3><p>' + OFFICES[0][2] + '</p></div>'
+            '<div class="office"><h3>Seoul Office</h3><p>' + OFFICES[1][2] + '</p></div>')
 
 
 SERVICE_FAQ_EN = [
@@ -941,7 +942,7 @@ SERVICE_FAQ_EN = [
     ("Why combine marketing and development?",
      "Measurement and advertising can be designed in from the start. Event tracking, conversion measurement and landing page improvements are handled by one team, so analysis and improvement move faster."),
     ("Do you work with clients outside Korea?",
-     "Yes. We are based in Seoul and Jeju and can communicate in Korean and English. We are especially helpful to companies that want to reach users in Korea."),
+     "Yes. We are headquartered in Jeju with an office in Seoul, and we can communicate in Korean and English. We are especially helpful to companies that want to reach users in Korea."),
     ("How do we get in touch?",
      "Send us the inquiry form on the contact page with your company, name, email and message. We will get back to you."),
 ]
@@ -959,7 +960,7 @@ def build_en(posts):
           {"@type": "WebPage", "@id": f"{SITE}/en/", "url": f"{SITE}/en/", "name": "VIVIDAD | Performance marketing, ad tech, web & app development",
            "inLanguage": "en", "about": {"@id": ORG_ID}}]
     html_s = head("VIVIDAD | Performance Marketing, Ad Tech, Web & App Development",
-                  "VIVIDAD is a Korean digital company working in performance marketing, ad tech, and web and app development, with offices in Seoul and Jeju.",
+                  "VIVIDAD is a Korean digital company working in performance marketing, ad tech, and web and app development, headquartered in Jeju with an office in Seoul.",
                   "/en/", "/images/og-image.jpg", jsonld=ld, lang="en")
     html_s += header("/en/", "en", "/en/")
     html_s += f"""<section class="hero">
@@ -997,7 +998,7 @@ def build_en(posts):
 <dl class="info">
 <dt>Company</dt><dd>{COMPANY}</dd>
 <dt>Business</dt><dd>Digital performance marketing, ad tech, web and app development, strategic investment</dd>
-<dt>Offices</dt><dd>Seoul and Jeju, Republic of Korea</dd>
+<dt>Offices</dt><dd>Headquarters in Jeju, office in Seoul, Republic of Korea</dd>
 <dt>Contact</dt><dd><a href="/en/contact/">Inquiry form</a></dd>
 </dl>
 </section>
@@ -1034,7 +1035,7 @@ def build_en(posts):
 <div class="offices">{offices_html_en()}</div>
 </section>"""
     simple_page("/en/about/", "About | VIVIDAD",
-                "VIVIDAD is a Korean digital company in performance marketing, ad tech, and web and app development. Company overview, way of working, and our Seoul and Jeju offices.",
+                "VIVIDAD is a Korean digital company in performance marketing, ad tech, and web and app development. Company overview, way of working, and our Jeju headquarters and Seoul office.",
                 "About VIVIDAD", "A company that creates results with digital performance marketing and technology.", body, lang="en")
 
     # Services
@@ -1120,7 +1121,7 @@ def build_en(posts):
 </div>
 </section>"""
     simple_page("/en/contact/", "Contact | VIVIDAD",
-                "Contact VIVIDAD about marketing and advertising, web and app development, or partnerships. Offices in Seoul and Jeju, Korea.",
+                "Contact VIVIDAD about marketing and advertising, web and app development, or partnerships. Headquarters in Jeju and an office in Seoul, Korea.",
                 "Contact", "Tell us about your marketing campaign, web or app project, or partnership idea.", body,
                 [{"@type": "ContactPage", "url": f"{SITE}/en/contact/", "name": "Contact VIVIDAD", "inLanguage": "en"}], lang="en")
 
@@ -1239,8 +1240,8 @@ def build_llms(posts, today):
         f"- Company: {COMPANY} (비비다드)",
         f"- Website: {SITE}/",
         f"- Contact: {SITE}/contact/",
-        "- Seoul Office: 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)",
-        "- Jeju Office: 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)",
+        "- Jeju Headquarters (제주도 본사): 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)",
+        "- Seoul Office (서울 사무소): 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)",
         "- Language: Korean",
         "",
         "## Business",
