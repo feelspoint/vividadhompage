@@ -281,3 +281,4 @@ th { color: var(--text); background: var(--soft); white-space: nowrap; }
 	.lightbox figure { padding: 56px 8px 24px; }
 	.lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
 }
+.footer-ad .coupang { margin: 0; padding: 32px 0 40px; border-bottom: 0; border-top: 1px solid var(--line); }

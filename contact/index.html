@@ -35,7 +35,7 @@
 <meta name="twitter:image" content="https://vividad.net/images/og-image.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261216-2">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261216-3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://vividad.net/contact/", "url": "https://vividad.net/contact/", "name": "문의 | VIVIDAD 비비다드", "description": "비비다드(VIVIDAD)에 마케팅·광고 대행, 웹·앱 개발, 제휴를 문의하세요. 이메일과 서울·제주 오피스 주소를 안내합니다.", "inLanguage": "ko-KR", "isPartOf": {"@id": "https://vividad.net/#website"}, "about": {"@id": "https://vividad.net/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://vividad.net/"}, {"@type": "ListItem", "position": 2, "name": "문의", "item": "https://vividad.net/contact/"}]}, {"@type": "Organization", "@id": "https://vividad.net/#organization", "name": "VIVIDAD Co., Ltd.", "alternateName": ["VIVIDAD", "비비다드", "비비다드(VIVIDAD)"], "url": "https://vividad.net/", "logo": "https://vividad.net/images/vividad_CI_r.png", "slogan": "OUR EXPERIENCE YOUR SUCCESS", "description": "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다.", "address": [{"@type": "PostalAddress", "name": "Seoul Office", "streetAddress": "디지털로31길 12, 2층", "addressLocality": "구로구", "addressRegion": "서울특별시", "addressCountry": "KR"}, {"@type": "PostalAddress", "name": "Jeju Office", "streetAddress": "한림읍 귀덕로 82, 2층", "addressLocality": "제주시", "addressRegion": "제주특별자치도", "addressCountry": "KR"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://vividad.net/contact/", "availableLanguage": ["Korean", "English"]}, "knowsAbout": ["디지털 퍼포먼스 마케팅", "앱 이용자 확보(UA)", "검색광고", "배너광고", "애드테크", "웹 개발", "앱 개발", "검색엔진 최적화"], "brand": {"@type": "Brand", "name": "AD Safari", "url": "https://ad-safari.co.kr/"}}, {"@type": "ContactPage", "url": "https://vividad.net/contact/", "name": "VIVIDAD 문의"}]}</script>
 <meta name="google-adsense-account" content="ca-pub-6427444964110240">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6427444964110240" crossorigin="anonymous"></script>
@@ -71,6 +71,25 @@
 </div>
 </section>
 </div>
+<div class="inner footer-ad"><aside class="coupang" aria-label="광고">
+<p class="ad-label">광고</p>
+<div class="coupang-frame" data-src="https://ads-partners.coupang.com/widgets.html?id=581548&template=carousel&trackingCode=AF2928715&subId=ADSafariDSP"></div>
+<p class="ad-note">이 영역은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</aside></div>
+<script>
+(function(){
+  var boxes=document.querySelectorAll('.coupang-frame');
+  function size(w){ return w>=720 ? [w,160] : (w>=480 ? [w,220] : [w,300]); }
+  function render(box){
+    var w=Math.min(Math.floor(box.clientWidth),1000); if(w<200) return;
+    var s=size(w); if(box.dataset.w==s[0]+'x'+s[1]) return;
+    box.dataset.w=s[0]+'x'+s[1];
+    box.innerHTML='<iframe src="'+box.dataset.src+'&width='+s[0]+'&height='+s[1]+'&tsource=" width="'+s[0]+'" height="'+s[1]+'" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품"></iframe>';
+  }
+  var t; function all(){ boxes.forEach(render); }
+  all(); window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(all,300); });
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="inner">

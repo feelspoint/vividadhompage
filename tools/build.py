@@ -44,7 +44,7 @@ COMPANY_KO = "비비다드"
 GTM_ID = "GTM-WR3G9X2Z"
 ADSENSE = "ca-pub-6427444964110240"
 FORM_ACTION = "https://formspree.io/f/mvkgrpbe"
-VERSION = "20261216-2"  # bump when assets/css/site.css changes
+VERSION = "20261216-3"  # bump when assets/css/site.css changes
 YEAR = 2026
 OFFICES = [
     ("서울 오피스", "서울특별시 구로구 디지털로31길 12, 2층", "2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea"),
@@ -300,10 +300,11 @@ def header(active=""):
 """
 
 
-def footer():
+def footer(ads=True):
+    ad = f'<div class="inner footer-ad">{coupang_block()}</div>\n{COUPANG_JS}\n' if ads else ""
     offices = "".join(f"<li><strong>{n}</strong> {a}</li>" for n, a, _ in OFFICES)
     links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
-    return f"""</main>
+    return f"""{ad}</main>
 <footer class="site-footer">
   <div class="inner">
     <div class="footer-top">
@@ -858,14 +859,12 @@ def build_gallery(posts):
 <div class="section-row"><div><h2>셀렉션</h2><p class="section-desc">VIVIDAD가 고른 열두 장의 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p></div></div>
 <div class="g-grid">{sel}</div>
 </section>
-{coupang_block()}
 <nav class="g-chips" aria-label="갤러리 주제">{"".join(chips)}</nav>
 {"".join(rooms)}
 <section class="block g-more">
 <p>더 많은 사진과 짧은 영상은 VIVIDAD가 운영하는 온라인 갤러리 <a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a>에서 볼 수 있습니다.</p>
 </section>
-{LIGHTBOX_JS}
-{COUPANG_JS}"""
+{LIGHTBOX_JS}"""
     simple_page("/gallery/", f"갤러리 | {SITE_NAME}",
                 "VIVIDAD가 제주와 서울, 부산 등 한국 각지에서 직접 촬영한 바다, 산, 숲과 하늘, 유산, 식탁 사진을 모았습니다.",
                 "갤러리", "VIVIDAD가 제주와 한국 각지에서 직접 촬영한 사진을 주제별로 모았습니다. 사진 아래의 링크를 누르면 사진이 실린 글로 이동합니다.",
@@ -879,7 +878,7 @@ def build_404():
 <p>요청하신 페이지가 없거나 주소가 바뀌었습니다.</p>
 <p><a class="btn" href="/">홈으로</a></p></div></section>
 """
-    (ROOT / "404.html").write_text(html_s + footer(), encoding="utf-8", newline="\n")
+    (ROOT / "404.html").write_text(html_s + footer(ads=False), encoding="utf-8", newline="\n")
 
 
 # ---------------------------------------------------------------- feeds
