@@ -1,46 +1,56 @@
 # VIVIDAD (비비다드)
 
-> VIVIDAD Co., Ltd. (비비다드) is a South Korean digital performance marketing partner. It provides media & campaign agency services, app user acquisition (UA) marketing, AdTech solutions, and strategic business investment. Slogan: "OUR EXPERIENCE YOUR SUCCESS".
+> VIVIDAD Co., Ltd. (비비다드) is a Korean company working in digital performance marketing, ad tech, and web and app service development. Slogan: OUR EXPERIENCE YOUR SUCCESS. The site also publishes a Korean-language blog with marketing insights, development notes, travel photo essays and food records. All photographs are original works by VIVIDAD.
 
-비비다드(VIVIDAD)는 캠페인 전략 기획, 앱 이용자 확보(UA) 마케팅, 미디어·매체 운영, 애드테크 솔루션을 제공하는 디지털 퍼포먼스 마케팅 파트너입니다.
-
-## Key facts / 핵심 정보
-- Legal name: VIVIDAD Co., Ltd. (주식회사 비비다드 / 비비다드)
-- What it is: digital performance marketing partner (디지털 퍼포먼스 마케팅 파트너) — campaign & media agency, app user acquisition (UA) marketing, AdTech, strategic investment
-- Offices: Seoul (Guro-gu) and Jeju (Hallim-eup)
-- Languages: Korean, English
-- Contact: vividad@vividad.net
-- Homepage photos: original works photographed by VIVIDAD (all rights reserved)
-
-## Business areas / 주요 사업
-- Media & Campaign Agency — 캠페인 및 미디어 대행
-- App UA Marketing (incl. UAC) — 앱 이용자확보 마케팅
-- Strategy Investment — 전략적 사업 투자
-
-## Marketing channels / 마케팅 분야
-- Banner AD (배너광고)
-- App Marketing (앱이용자확보마케팅)
-- Search AD (검색광고)
-- Smart Store SEO (스마트스토어검색최적화)
-- Viral Marketing (바이럴마케팅)
-- OOH (옥외광고)
-
-## How we work / 서비스
-- Strategic Planning: sets KPIs and proposes campaign plans based on experience-driven insight. (경험 기반 인사이트로 KPI 목표 설정 및 캠페인 기획·제안)
-- Campaign Management: builds tailored processes and runs campaigns reliably. (맞춤형 업무 프로세스 구축, 안정적인 캠페인 운영)
-- Technology: offers marketing solutions and its own AdTech-based independent platform. (애드테크 기반 자체 플랫폼 개발·운영)
-
-## Family services / 패밀리 서비스
-Overview page: https://vividad.net/family/
-- AD Safari (애드사파리): https://ad-safari.co.kr/ — "Light & Distance", an online collection of 47 landscape photographs and short films from Jeju and across Korea (2016–2026).
-- 운세로또 (Unselotto): https://unselotto.ad-safari.co.kr/ — daily zodiac fortune + Lotto 6/45 number recommendations, past winning numbers, number statistics and top-winning stores.
-- 오늘뭐살까 (Coupang Partners): https://coupang.ad-safari.co.kr/ — daily curated Coupang product picks.
-
-## Contact / 연락처
+## Key facts
+- Company: VIVIDAD Co., Ltd. (비비다드)
 - Website: https://vividad.net/
 - Email: vividad@vividad.net
-- Seoul Office: 2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea
-- Jeju Office: 2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do, Republic of Korea
-- Partnership inquiry form: https://vividad.net/#partnership-inquiry-title
+- Seoul Office: 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)
+- Jeju Office: 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)
+- Language: Korean
 
-_Last updated: 2026-12-02_
+## Business
+- Digital performance marketing: media and campaign agency, app user acquisition (UA), search ads, banner/display ads, smart store SEO, viral marketing, out-of-home (OOH).
+- Ad tech: VIVIDAD develops and operates its own ad-tech based platform.
+- Web and app development: websites and mobile apps, plus analytics (GA4, GTM, Clarity), ad integration (AdSense, AdMob), search and AI-search optimization.
+- Strategic business investment.
+
+## Pages
+- [About](https://vividad.net/about/): company overview, way of working, office locations
+- [Services](https://vividad.net/services/): marketing, ad tech, web and app development, FAQ
+- [Contact](https://vividad.net/contact/): inquiry form and email
+- [Gallery](https://vividad.net/gallery/): photographs by VIVIDAD
+- [Privacy Policy](https://vividad.net/privacy/)
+
+## Services operated by VIVIDAD
+- [AD Safari — Light & Distance](https://ad-safari.co.kr/): an online gallery of photographs and short films from Jeju and across Korea (2016–2026), in seven themed rooms. English.
+
+## 인사이트 (https://vividad.net/insights/)
+
+- [광고 소재 A/B 테스트, 이렇게 하면 결과를 믿을 수 있습니다](https://vividad.net/insights/creative-ab-testing/): 가설 세우기, 한 번에 하나만 바꾸기, 충분한 표본과 기간, 결과 기록까지. 광고 소재 테스트를 제대로 하는 기본 원칙을 정리했습니다.
+- [광고 매체는 어떻게 고를까: 목적별로 정리한 매체 선택 기준](https://vividad.net/insights/choosing-ad-channels/): 검색광고, 배너·디스플레이, 동영상, 소셜, 앱 설치 캠페인, 옥외광고까지. 광고 목적과 고객 단계에 맞춰 매체를 고르는 기준을 정리했습니다.
+- [앱 마케팅 성과 지표 정리: CPI, ROAS, 리텐션을 함께 봐야 하는 이유](https://vividad.net/insights/app-marketing-metrics/): 앱 광고를 운영할 때 가장 자주 보는 CPI, CPA, ROAS, LTV, 리텐션의 뜻과 계산법, 그리고 지표를 함께 읽는 방법을 정리했습니다.
+
+## 개발노트 (https://vividad.net/dev/)
+
+- [회사 홈페이지를 정적 사이트로 운영하는 이유와 방법 (GitHub Pages)](https://vividad.net/dev/static-site-github-pages/): 서버 없이 HTML 파일만으로 회사 홈페이지를 운영하는 방법. GitHub Pages 배포, 도메인 연결, HTTPS, 리디렉션, 404 페이지, 문의 폼까지 실제 운영 경험을 정리했습니다.
+- [구글·네이버 검색 등록부터 AI 검색 대응까지: 새 사이트 체크리스트](https://vividad.net/dev/search-and-ai-search-setup/): Search Console과 네이버 서치어드바이저 등록, 사이트맵 제출, 구조화 데이터, 리디렉션 보고서 읽는 법, llms.txt까지. 새 사이트를 검색에 노출시키는 과정을 정리했습니다.
+- [Google 태그 관리자(GTM) 하나로 GA4와 Clarity 관리하기](https://vividad.net/dev/gtm-ga4-clarity/): 사이트에 직접 넣었던 Google Analytics와 Microsoft Clarity 코드를 태그 관리자로 옮긴 과정. 순서, 설정 방법, 중복 측정을 피하는 요령을 정리했습니다.
+- [AD Safari 제작기: 사진 갤러리 사이트를 가볍고 빠르게 만드는 법](https://vividad.net/dev/building-ad-safari/): VIVIDAD가 운영하는 사진·영상 갤러리 AD Safari를 만들며 정한 원칙. 전시실 구성, WebP 변환, 위치 정보 제거, 짧은 영상 압축, 서버리스 배포까지 정리했습니다.
+- [애드센스 ads.txt와 app-ads.txt 설정, 그리고 자주 만나는 상태 메시지](https://vividad.net/dev/adsense-ads-txt-guide/): 애드센스 승인 과정에서 만나는 ads.txt 설정 방법과 '찾을 수 없음', '가치가 낮은 콘텐츠' 같은 메시지의 의미와 대응을 실제 경험으로 정리했습니다.
+
+## 여행 (https://vividad.net/travel/)
+
+- [가을의 수원 화성 성곽길, 걸으며 만나는 200년 전의 설계](https://vividad.net/travel/suwon-hwaseong-autumn/): 단풍과 억새가 물든 가을, 수원 화성 성곽길을 따라 걸으며 찍은 사진과 함께 화성의 역사, 성문과 시설, 걷기 좋은 방법을 정리했습니다.
+- [국립중앙박물관 '사유의 방'에서 반가사유상을 마주한 시간](https://vividad.net/travel/national-museum-pensive-bodhisattva/): 두 점의 반가사유상만을 위해 만든 국립중앙박물관 '사유의 방'과 신라 금관, 기마인물형 토기까지. 박물관에서 천천히 머문 시간을 사진과 함께 기록했습니다.
+- [제주 바다의 색, 계절과 시간마다 달라지는 풍경 기록](https://vividad.net/travel/jeju-sea-colors/): 에메랄드빛 얕은 바다, 검은 현무암 해안, 오징어가 마르는 바닷가까지. VIVIDAD가 제주에서 찍은 바다 사진과 함께 제주 바다를 즐기는 방법을 정리했습니다.
+- [제주의 숲과 하늘, 사진으로 걷는 초록과 노을의 시간](https://vividad.net/travel/jeju-forest-and-sky/): 삼나무 숲길과 곶자왈, 폭포와 녹차밭, 유채꽃, 렌즈구름과 무지개와 노을까지. VIVIDAD가 제주에서 찍은 숲과 하늘 사진을 모았습니다.
+
+## 맛집기록 (https://vividad.net/food/)
+
+- [여름 국수 기록: 콩국수, 냉면, 비빔국수, 그리고 칼국수](https://vividad.net/food/summer-noodles/): 고소한 콩국수부터 시원한 냉면, 새콤달콤한 비빔국수, 뜨끈한 칼국수까지. 길 위에서 먹은 국수 사진과 함께 종류별 특징과 맛있게 먹는 법을 정리했습니다.
+- [고기 굽는 날: 삼겹살, 목살, 소고기 부위별로 맛있게 굽는 법](https://vividad.net/food/korean-bbq-cuts/): 삼겹살과 오겹살, 목살, 항정살, 소고기까지. 직접 구워 먹은 고기 사진과 함께 부위별 특징과 맛있게 굽는 요령, 곁들임 음식을 정리했습니다.
+- [제주에서 먹은 음식들: 바다의 맛부터 녹차 디저트까지](https://vividad.net/food/jeju-food-records/): 회와 해산물, 고등어구이와 생선조림, 메밀국수, 만두국, 김밥, 팥빙수와 녹차 디저트까지. VIVIDAD가 제주에서 먹은 음식들을 사진으로 기록했습니다.
+
+_Last updated: 2026-12-16_
