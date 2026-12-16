@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WR3G9X2Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<title>From Google and Naver Registration to AI Search: A Checklist for a New Site | Dev Notes | VIVIDAD</title>
+<meta name="description" content="Registering with Search Console and Naver Search Advisor, submitting sitemaps, structured data, reading the redirect reports, and llms.txt. How we got a new site visible in search.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="VIVIDAD Co., Ltd.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://vividad.net/en/dev/search-and-ai-search-setup/">
+<link rel="alternate" hreflang="ko" href="https://vividad.net/dev/search-and-ai-search-setup/">
+<link rel="alternate" hreflang="en" href="https://vividad.net/en/dev/search-and-ai-search-setup/">
+<link rel="alternate" hreflang="x-default" href="https://vividad.net/dev/search-and-ai-search-setup/">
+
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/images/vividad_CI_r.png">
+<link rel="alternate" type="application/rss+xml" title="VIVIDAD 비비다드" href="https://vividad.net/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VIVIDAD 비비다드">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:url" content="https://vividad.net/en/dev/search-and-ai-search-setup/">
+<meta property="og:title" content="From Google and Naver Registration to AI Search: A Checklist for a New Site | Dev Notes | VIVIDAD">
+<meta property="og:description" content="Registering with Search Console and Naver Search Advisor, submitting sitemaps, structured data, reading the redirect reports, and llms.txt. How we got a new site visible in search.">
+<meta property="og:image" content="https://vividad.net/images/og/dev-search-and-ai-search-setup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From Google and Naver Registration to AI Search: A Checklist for a New Site | Dev Notes | VIVIDAD">
+<meta name="twitter:description" content="Registering with Search Console and Naver Search Advisor, submitting sitemaps, structured data, reading the redirect reports, and llms.txt. How we got a new site visible in search.">
+<meta name="twitter:image" content="https://vividad.net/images/og/dev-search-and-ai-search-setup.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261216-4">
+<meta property="article:published_time" content="2026-11-27">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://vividad.net/en/dev/search-and-ai-search-setup/#post", "headline": "From Google and Naver Registration to AI Search: A Checklist for a New Site", "description": "Registering with Search Console and Naver Search Advisor, submitting sitemaps, structured data, reading the redirect reports, and llms.txt. How we got a new site visible in search.", "datePublished": "2026-11-27", "dateModified": "2026-12-16", "inLanguage": "en", "mainEntityOfPage": "https://vividad.net/en/dev/search-and-ai-search-setup/", "author": {"@id": "https://vividad.net/#organization"}, "publisher": {"@id": "https://vividad.net/#organization"}, "image": ["https://vividad.net/images/blog/nature-010.webp"], "articleSection": "Dev Notes", "keywords": "SEO, GEO, Search Console, Naver Search Advisor, sitemap, llms.txt", "wordCount": 4188}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vividad.net/en/"}, {"@type": "ListItem", "position": 2, "name": "Dev Notes", "item": "https://vividad.net/en/dev/"}, {"@type": "ListItem", "position": 3, "name": "From Google and Naver Registration to AI Search: A Checklist for a New Site", "item": "https://vividad.net/en/dev/search-and-ai-search-setup/"}]}, {"@type": "Organization", "@id": "https://vividad.net/#organization", "name": "VIVIDAD Co., Ltd.", "alternateName": ["VIVIDAD", "비비다드", "비비다드(VIVIDAD)"], "url": "https://vividad.net/", "logo": "https://vividad.net/images/vividad_CI_r.png", "slogan": "OUR EXPERIENCE YOUR SUCCESS", "description": "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다.", "address": [{"@type": "PostalAddress", "name": "Seoul Office (서울 사무소)", "streetAddress": "디지털로31길 12, 2층", "addressLocality": "구로구", "addressRegion": "서울특별시", "addressCountry": "KR"}, {"@type": "PostalAddress", "name": "Jeju Headquarters (제주도 본사)", "streetAddress": "한림읍 귀덕로 82, 2층", "addressLocality": "제주시", "addressRegion": "제주특별자치도", "addressCountry": "KR"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://vividad.net/contact/", "availableLanguage": ["Korean", "English"]}, "knowsAbout": ["디지털 퍼포먼스 마케팅", "앱 이용자 확보(UA)", "검색광고", "배너광고", "애드테크", "웹 개발", "앱 개발", "검색엔진 최적화"], "brand": {"@type": "Brand", "name": "AD Safari", "url": "https://ad-safari.co.kr/"}}]}</script>
+<meta name="google-adsense-account" content="ca-pub-6427444964110240">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6427444964110240" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="/en/" aria-label="VIVIDAD home"><img src="/images/vividad_CI_r.png" alt="VIVIDAD" width="360" height="254"></a>
+    <nav class="site-nav" aria-label="Main menu"><ul><li><a href="/en/about/">About</a></li><li><a href="/en/services/">Services</a></li><li><a href="/en/insights/">Insights</a></li><li><a href="/en/dev/" aria-current="page">Dev Notes</a></li><li><a href="/en/travel/">Travel</a></li><li><a href="/en/food/">Food</a></li><li><a href="/en/gallery/">Gallery</a></li><li><a href="/en/contact/">Contact</a></li></ul></nav>
+    <a class="lang-switch" href="/dev/search-and-ai-search-setup/" hreflang="ko" lang="ko" title="한국어">KO</a>
+  </div>
+</header>
+<main id="content">
+<article class="post">
+  <header class="post-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <a href="/en/dev/">Dev Notes</a> <span aria-hidden="true">/</span> <span aria-current="page">From Google and Naver Registration to AI Search: A Checklist for a New Site</span></nav>
+    <p class="post-cat"><a href="/en/dev/">Dev Notes</a></p>
+    <h1>From Google and Naver Registration to AI Search: A Checklist for a New Site</h1>
+    <p class="post-lead">Registering with Search Console and Naver Search Advisor, submitting sitemaps, structured data, reading the redirect reports, and llms.txt. How we got a new site visible in search.</p>
+    <p class="post-meta"><time datetime="2026-11-27">2026.11.27</time> · VIVIDAD · 4 min read</p>
+  </header>
+  <figure class="post-cover"><img src="/images/blog/nature-010-sm.webp" srcset="/images/blog/nature-010-sm.webp 900w, /images/blog/nature-010.webp 2000w" sizes="(min-width: 1100px) 1040px, 100vw" width="2000" height="1500" alt="From Google and Naver Registration to AI Search: A Checklist for a New Site" fetchpriority="high"></figure>
+  <div class="post-body">
+    <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#1-the-basics-pages-search-engines-can-re">1. The basics: pages search engines can read well</a></li><li><a href="#2-structured-data-json-ld">2. Structured data (JSON-LD)</a></li><li><a href="#3-robotstxt-and-the-sitemap">3. robots.txt and the sitemap</a></li><li><a href="#4-registering-with-google-search-console">4. Registering with Google Search Console</a></li><li><a href="#5-registering-with-naver-search-advisor">5. Registering with Naver Search Advisor</a></li><li><a href="#6-reading-the-indexing-report">6. Reading the indexing report</a></li><li><a href="#7-llmstxt-for-ai-search">7. llms.txt for AI search</a></li><li><a href="#wrapping-up">Wrapping up</a></li></ol></nav>
+    <p>Building a site doesn&#x27;t mean it shows up in search right away. Search engines have to know the site exists, crawl its pages and understand their content before it appears in results. Recently, AI search such as ChatGPT and Perplexity also reads sites and cites them in answers more and more often.</p>
+<p>This post is the checklist we put together while registering vividad.net with search engines and AI search.</p>
+<h2 id="1-the-basics-pages-search-engines-can-re">1. The basics: pages search engines can read well</h2>
+<p>Before registering, get the pages themselves in order.</p>
+<ul><li><strong>Title and description</strong>: Write a different <code>&lt;title&gt;</code> and meta description for each page. Naver Search Advisor recommends titles within 40 characters and descriptions within 80 (Korean characters), so put the key point first.</li><li><strong>Canonical URL</strong>: If the same page opens at several addresses, tell search engines the representative one with <code>canonical</code>.</li><li><strong>Image alt text</strong>: Describe what each photo shows with <code>alt</code>.</li><li><strong>Link previews</strong>: Set Open Graph tags and a 1200×630 representative image to tidy up how shared links look in messengers and social media.</li></ul>
+<h2 id="2-structured-data-json-ld">2. Structured data (JSON-LD)</h2>
+<p>Structured data describes a page&#x27;s content in a format search engines understand easily. Using Schema.org, you can mark up company information (Organization), the website (WebSite), posts (BlogPosting), frequently asked questions (FAQPage) and navigation paths (BreadcrumbList).</p>
+<p>Adding structured data won&#x27;t raise your ranking overnight, but it helps search engines and AI understand exactly whose site this is and who wrote each post, and when. After writing it, check for errors with Google&#x27;s Rich Results Test.</p>
+<h2 id="3-robotstxt-and-the-sitemap">3. robots.txt and the sitemap</h2>
+<p><code>robots.txt</code> is a file at the root of the site that tells search robots what they may crawl. On the last line, put the address of your sitemap.</p>
+<p>The sitemap (<code>sitemap.xml</code>) is the list of pages on the site. It has to be updated with every new post, so it is convenient to generate it automatically during the build.</p>
+<aside class="note">AI search robots (for example OAI-SearchBot, Claude-SearchBot and PerplexityBot) also follow robots.txt. Which robots to allow depends on your site&#x27;s policy. For a site like a company introduction, which benefits from being widely known, allowing them is usually the better choice.</aside>
+<h2 id="4-registering-with-google-search-console">4. Registering with Google Search Console</h2>
+<ol><li>Add a property in Search Console and verify ownership by uploading an HTML file or adding a DNS record.</li><li>Submit your sitemap address (<code>sitemap.xml</code>) in the Sitemaps menu.</li><li>For important new pages, use URL Inspection and click &quot;Request indexing.&quot;</li></ol>
+<h2 id="5-registering-with-naver-search-advisor">5. Registering with Naver Search Advisor</h2>
+<p>Naver, Korea&#x27;s largest search portal, works similarly. Register the site, upload the HTML verification file to the site root to prove ownership, then submit the sitemap from the request menu.</p>
+<p>One mistake we made: the sitemap field was prefilled with the site address, we submitted it as-is, and got a &quot;the format is not valid&quot; error. You need to enter the full address including <code>sitemap.xml</code>. After registering, using &quot;web page collection&quot; requests for main pages speeds up crawling.</p>
+<h2 id="6-reading-the-indexing-report">6. Reading the indexing report</h2>
+<p>Search Console&#x27;s page indexing report lists pages that are &quot;not indexed.&quot; The numbers look worrying, but most are normal.</p>
+<div class="table-wrap"><table><thead><tr><th>Reason</th><th>Meaning</th><th>Action</th></tr></thead><tbody><tr><td>Page with redirect</td><td>Addresses such as www, http or old URLs that move to the canonical address</td><td>Leave it if the redirect is intended</td></tr><tr><td>Alternate page with proper canonical tag</td><td>Another address pointing to the canonical URL</td><td>Normal</td></tr><tr><td>Discovered - currently not indexed</td><td>Found but not crawled yet</td><td>For new pages, wait or request indexing</td></tr><tr><td>Crawled - currently not indexed</td><td>Crawled, but judged low in value for indexing</td><td>Improve the content</td></tr></tbody></table></div>
+<p>What matters is that your canonical addresses are under &quot;Indexed.&quot; Clicking &quot;Validate fix&quot; again on redirect pages gives the same result, so you don&#x27;t need to worry about them.</p>
+<h2 id="7-llmstxt-for-ai-search">7. llms.txt for AI search</h2>
+<p>llms.txt is a Markdown file that summarizes a site&#x27;s key information and links to its main pages so AI can understand the site quickly. Not every AI service officially uses it as a standard yet, but it costs little to make and lets you gather information that must be conveyed accurately, such as company details, in one place. vividad.net generates an llms.txt with its post list automatically at build time.</p>
+<p>In the end, the pages AI search likes to cite are pages that are good for people to read too: sentences that answer the question directly, clear headings, accurate facts, and writing that makes clear who wrote it.</p>
+<h2 id="wrapping-up">Wrapping up</h2>
+<p>Search registration is not a one-time job but a cycle of preparing, registering, checking reports and improving. With the basics, structured data and a sitemap in place, registration with Search Console and Search Advisor, and a habit of checking the reports regularly, you are covered.</p>
+<p>When VIVIDAD builds websites, we set up search registration and AI search readiness as well. See <a href="/en/services/#development">our services</a> for details.</p>
+    <ul class="tags"><li>#SEO</li><li>#GEO</li><li>#Search Console</li><li>#Naver Search Advisor</li><li>#sitemap</li><li>#llms.txt</li></ul>
+    <aside class="author">
+      <img src="/images/vividad_CI_r.png" alt="" width="360" height="254">
+      <div><p><strong>VIVIDAD</strong></p><p>A Korean company in digital performance marketing, ad tech, and web and app development. The words and photographs are by VIVIDAD.</p><p><a href="/en/about/">About</a> · <a href="/en/contact/">Contact</a></p></div>
+    </aside>
+  </div>
+</article>
+<section class="section related"><div class="inner"><h2 class="section-title">Read next</h2><div class="cards"><article class="card">
+  <a href="/en/dev/adsense-ads-txt-guide/">
+    <div class="card-img"><img src="/images/blog/sky-006-sm.webp" srcset="/images/blog/sky-006-sm.webp 900w, /images/blog/sky-006.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="2000" alt="Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Dev Notes</p>
+      <h3>Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See</h3>
+      <p class="card-desc">How to set up ads.txt during AdSense approval, and what messages like &quot;Not found&quot; and &quot;Low value content&quot; mean and how to respond, from our own experience.</p>
+      <p class="card-date"><time datetime="2026-12-16">2026.12.16</time></p>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/en/dev/geo-generative-engine-optimization/">
+    <div class="card-img"><img src="/images/blog/city-002-sm.webp" srcset="/images/blog/city-002-sm.webp 900w, /images/blog/city-002.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="1500" alt="GEO (Generative Engine Optimization): Making a Site AI Answers Cite" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Dev Notes</p>
+      <h3>GEO (Generative Engine Optimization): Making a Site AI Answers Cite</h3>
+      <p class="card-desc">Search where AI writes the answer, such as ChatGPT, Perplexity and Google&#x27;s AI Overviews, keeps growing. The basics of GEO, helping AI understand and cite your site accurately.</p>
+      <p class="card-date"><time datetime="2026-12-14">2026.12.14</time></p>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/en/dev/content-seo-basics/">
+    <div class="card-img"><img src="/images/blog/sky-001-sm.webp" srcset="/images/blog/sky-001-sm.webp 900w, /images/blog/sky-001.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="1500" alt="SEO Basics for Content Sites: What Makes a Page Search Engines Like" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Dev Notes</p>
+      <h3>SEO Basics for Content Sites: What Makes a Page Search Engines Like</h3>
+      <p class="card-desc">Titles and URL structure, internal links, image optimization, page speed and author information. The on-page SEO we applied while turning our company site into a content site.</p>
+      <p class="card-date"><time datetime="2026-12-12">2026.12.12</time></p>
+    </div>
+  </a>
+</article></div></div></section>
+<div class="inner footer-ad"><aside class="coupang" aria-label="Advertisement">
+<p class="ad-label">AD</p>
+<div class="coupang-frame" data-src="https://ads-partners.coupang.com/widgets.html?id=581548&template=carousel&trackingCode=AF2928715&subId=ADSafariDSP"></div>
+<p class="ad-note">This area is part of the Coupang Partners program, and we may earn a commission from it.</p>
+</aside></div>
+<script>
+(function(){
+  var boxes=document.querySelectorAll('.coupang-frame');
+  function size(w){ return w>=720 ? [w,160] : (w>=480 ? [w,220] : [w,300]); }
+  function render(box){
+    var w=Math.min(Math.floor(box.clientWidth),1000); if(w<200) return;
+    var s=size(w); if(box.dataset.w==s[0]+'x'+s[1]) return;
+    box.dataset.w=s[0]+'x'+s[1];
+    box.innerHTML='<iframe src="'+box.dataset.src+'&width='+s[0]+'&height='+s[1]+'&tsource=" width="'+s[0]+'" height="'+s[1]+'" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품"></iframe>';
+  }
+  var t; function all(){ boxes.forEach(render); }
+  all(); window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(all,300); });
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-name">VIVIDAD Co., Ltd.</p>
+        <p class="footer-tag">OUR EXPERIENCE YOUR SUCCESS</p>
+        <ul class="footer-office"><li><strong>Jeju HQ</strong> 2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do, Republic of Korea</li><li><strong>Seoul Office</strong> 2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea</li></ul>
+      </div>
+      <nav class="footer-nav" aria-label="Footer menu"><ul><li><a href="/en/about/">About</a></li><li><a href="/en/services/">Services</a></li><li><a href="/en/insights/">Insights</a></li><li><a href="/en/dev/">Dev Notes</a></li><li><a href="/en/travel/">Travel</a></li><li><a href="/en/food/">Food</a></li><li><a href="/en/gallery/">Gallery</a></li><li><a href="/en/contact/">Contact</a></li><li><a href="/en/privacy/">Privacy</a></li><li><a href="/" lang="ko">한국어</a></li></ul></nav>
+    </div>
+    <p class="photo-copyright">All photographs on this site are original works by VIVIDAD. Unauthorized reproduction or use is prohibited.</p>
+    <div class="footer-meta">
+      <p>&copy; 2026 by VIVIDAD Co., Ltd. All rights reserved.</p>
+      <details class="family-site">
+        <summary>Family Site</summary>
+        <ul>
+          <li><a href="https://vividad.net/">VIVIDAD</a></li>
+          <li><a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

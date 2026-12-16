@@ -20,6 +20,9 @@ Post front matter (between --- lines):
 Body: Markdown subset — ## / ### headings, paragraphs, - and 1. lists, > notes,
   **bold**, `code`, [text](url), tables (| a | b |), and photo lines:
   ![alt text](photo-id "caption")
+English: content/posts-en/<same file name>.md holds the English version of a post
+  (front matter: title, description, tags; date, category and cover come from the Korean file).
+  It builds to /en/<category>/<slug>/. The build prints which posts still lack an English version.
 Requires Pillow (pip install pillow).
 """
 import argparse
@@ -34,6 +37,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "posts"
+CONTENT_EN = ROOT / "content" / "posts-en"  # English versions: same file name, front matter title/description/tags
 BLOG_IMG = ROOT / "images" / "blog"
 OG_DIR = ROOT / "images" / "og"
 
@@ -69,16 +73,27 @@ NAV = [
     ("/contact/", "문의"),
 ]
 
+CATEGORIES_EN = {
+    "insights": ("Insights", "Practical notes on the metrics, media and methods we use in performance marketing."),
+    "dev": ("Dev Notes", "What we learned building and running web and app services ourselves."),
+    "travel": ("Travel", "Places VIVIDAD has walked and photographed, recorded with pictures."),
+    "food": ("Food", "Meals we found along the way, recorded with photographs."),
+}
 NAV_EN = [
     ("/en/about/", "About"),
     ("/en/services/", "Services"),
+    ("/en/insights/", "Insights"),
+    ("/en/dev/", "Dev Notes"),
+    ("/en/travel/", "Travel"),
+    ("/en/food/", "Food"),
     ("/en/gallery/", "Gallery"),
     ("/en/contact/", "Contact"),
 ]
 # Korean page -> English counterpart (hreflang pairs)
 LANG_PAIRS = {"/": "/en/", "/about/": "/en/about/", "/services/": "/en/services/",
               "/contact/": "/en/contact/", "/gallery/": "/en/gallery/", "/privacy/": "/en/privacy/"}
-LANG_PAIRS_REV = {v: k for k, v in LANG_PAIRS.items()}
+LANG_PAIRS.update({f"/{c}/": f"/en/{c}/" for c in CATEGORIES_EN})
+LANG_PAIRS_REV = {v: k for k, v in LANG_PAIRS.items()}  # posts are added in main()
 
 ORG_ID = f"{SITE}/#organization"
 ORG = {
@@ -217,6 +232,27 @@ def read_post(path):
     meta["slug"] = path.stem
     meta["body_md"] = m.group(2)
     meta["url"] = f"/{meta['category']}/{meta['slug']}/"
+    return meta
+
+
+def read_post_en(ko):
+    """English version of a Korean post; dates, category and cover come from the Korean file."""
+    path = CONTENT_EN / f"{ko['slug']}.md"
+    if not path.exists():
+        return None
+    raw = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+    meta = {k: ko[k] for k in ("date", "category", "cover", "slug") if k in ko}
+    if "updated" in ko:
+        meta["updated"] = ko["updated"]
+    for ln in m.group(1).split("\n"):
+        k, _, v = ln.partition(":")
+        if k.strip() in ("title", "description", "tags"):
+            meta[k.strip()] = v.strip()
+    meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
+    meta["body_md"] = m.group(2)
+    meta["url"] = f"/en/{meta['category']}/{meta['slug']}/"
+    meta["lang"] = "en"
     return meta
 
 
@@ -374,7 +410,7 @@ def fmt_date(d):
 
 
 def card(p, sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw"):
-    cat = CATEGORIES[p["category"]][0]
+    cat = (CATEGORIES_EN if p.get("lang") == "en" else CATEGORIES)[p["category"]][0]
     return f"""<article class="card">
   <a href="{p['url']}">
     <div class="card-img">{img_tag(p['cover'], p['title'], sizes)}</div>
@@ -408,20 +444,22 @@ def write(path, content):
 
 # ---------------------------------------------------------------- pages
 def build_post(p, posts):
+    en = p.get("lang") == "en"
     used = []
     body, toc = markdown(p["body_md"], used)
     p["photos"] = [p["cover"]] + [u for u in used if u != p["cover"]]
     p["chars"] = text_len(body)
-    cat_name = CATEGORIES[p["category"]][0]
+    cat_name = (CATEGORIES_EN if en else CATEGORIES)[p["category"]][0]
+    pre = "/en" if en else ""
     og = make_og(p["cover"], f"{p['category']}-{p['slug']}")
-    crumbs = [("홈", "/"), (cat_name, f"/{p['category']}/"), (p["title"], p["url"])]
+    crumbs = [("Home" if en else "홈", pre + "/"), (cat_name, f"{pre}/{p['category']}/"), (p["title"], p["url"])]
     related = [q for q in posts if q["category"] == p["category"] and q is not p][:3]
     if len(related) < 3:
         related += [q for q in posts if q["category"] != p["category"] and q is not p][: 3 - len(related)]
     ld = [
         {"@type": "BlogPosting", "@id": SITE + p["url"] + "#post", "headline": p["title"],
          "description": p["description"], "datePublished": p["date"],
-         "dateModified": p.get("updated", p["date"]), "inLanguage": "ko-KR",
+         "dateModified": p.get("updated", p["date"]), "inLanguage": "en" if en else "ko-KR",
          "mainEntityOfPage": SITE + p["url"], "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
          "image": [f"{SITE}/images/blog/{x}.webp" for x in p["photos"][:6]],
          "articleSection": cat_name, "keywords": ", ".join(p["tags"]), "wordCount": p["chars"]},
@@ -429,21 +467,30 @@ def build_post(p, posts):
     ]
     toc_html = ""
     if len(toc) >= 3:
-        toc_html = ('<nav class="toc" aria-label="목차"><p>목차</p><ol>'
+        tl = "Contents" if en else "목차"
+        toc_html = (f'<nav class="toc" aria-label="{tl}"><p>{tl}</p><ol>'
                     + "".join(f'<li><a href="#{h}">{esc(t)}</a></li>' for h, t in toc) + "</ol></nav>")
     tags = "".join(f"<li>#{esc(t)}</li>" for t in p["tags"])
-    minutes = max(1, round(p["chars"] / 500))
+    minutes = max(1, round(p["chars"] / (1100 if en else 500)))
     rel = "".join(card(q) for q in related)
     html_s = head(f"{p['title']} | {cat_name} | VIVIDAD", p["description"], p["url"], og, "article", ld,
-                  extra=f'<meta property="article:published_time" content="{p["date"]}">\n')
-    html_s += header(f"/{p['category']}/")
+                  extra=f'<meta property="article:published_time" content="{p["date"]}">\n', lang="en" if en else "ko")
+    html_s += header(f"{pre}/{p['category']}/", "en" if en else "ko", p["url"])
+    if en:
+        author = ('<div><p><strong>VIVIDAD</strong></p><p>A Korean company in digital performance marketing, ad tech, and web and app development. '
+                  'The words and photographs are by VIVIDAD.</p><p><a href="/en/about/">About</a> · <a href="/en/contact/">Contact</a></p></div>')
+        read_t, rel_t = f"{minutes} min read", "Read next"
+    else:
+        author = ('<div><p><strong>VIVIDAD 비비다드</strong></p><p>디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다. 글과 사진은 VIVIDAD가 직접 쓰고 찍었습니다.</p>'
+                  '<p><a href="/about/">회사소개</a> · <a href="/contact/">문의하기</a></p></div>')
+        read_t, rel_t = f"{minutes}분 읽기", "함께 읽기"
     html_s += f"""<article class="post">
   <header class="post-head">
-    {breadcrumb_html(crumbs)}
-    <p class="post-cat"><a href="/{p['category']}/">{cat_name}</a></p>
+    {breadcrumb_html(crumbs, "en" if en else "ko")}
+    <p class="post-cat"><a href="{pre}/{p['category']}/">{cat_name}</a></p>
     <h1>{esc(p['title'])}</h1>
     <p class="post-lead">{esc(p['description'])}</p>
-    <p class="post-meta"><time datetime="{p['date']}">{fmt_date(p['date'])}</time> · VIVIDAD · {minutes}분 읽기</p>
+    <p class="post-meta"><time datetime="{p['date']}">{fmt_date(p['date'])}</time> · VIVIDAD · {read_t}</p>
   </header>
   <figure class="post-cover">{img_tag(p['cover'], p['title'], '(min-width: 1100px) 1040px, 100vw', lazy=False)}</figure>
   <div class="post-body">
@@ -452,31 +499,33 @@ def build_post(p, posts):
     <ul class="tags">{tags}</ul>
     <aside class="author">
       <img src="/images/vividad_CI_r.png" alt="" width="360" height="254">
-      <div><p><strong>VIVIDAD 비비다드</strong></p><p>디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다. 글과 사진은 VIVIDAD가 직접 쓰고 찍었습니다.</p><p><a href="/about/">회사소개</a> · <a href="/contact/">문의하기</a></p></div>
+      {author}
     </aside>
   </div>
 </article>
-<section class="section related"><div class="inner"><h2 class="section-title">함께 읽기</h2><div class="cards">{rel}</div></div></section>
+<section class="section related"><div class="inner"><h2 class="section-title">{rel_t}</h2><div class="cards">{rel}</div></div></section>
 """
-    html_s += footer()
+    html_s += footer(lang="en" if en else "ko")
     write(p["url"], html_s)
 
 
-def build_category(cat, posts):
-    name, desc = CATEGORIES[cat]
+def build_category(cat, posts, lang="ko"):
+    en = lang == "en"
+    pre = "/en" if en else ""
+    name, desc = (CATEGORIES_EN if en else CATEGORIES)[cat]
     items = [p for p in posts if p["category"] == cat]
-    crumbs = [("홈", "/"), (name, f"/{cat}/")]
-    ld = [{"@type": "CollectionPage", "@id": f"{SITE}/{cat}/", "url": f"{SITE}/{cat}/", "name": f"{name} | VIVIDAD",
-           "description": desc, "inLanguage": "ko-KR", "isPartOf": {"@id": f"{SITE}/#website"},
+    crumbs = [("Home" if en else "홈", pre + "/"), (name, f"{pre}/{cat}/")]
+    ld = [{"@type": "CollectionPage", "@id": f"{SITE}{pre}/{cat}/", "url": f"{SITE}{pre}/{cat}/", "name": f"{name} | VIVIDAD",
+           "description": desc, "inLanguage": "en" if en else "ko-KR", "isPartOf": {"@id": f"{SITE}/#website"},
            "mainEntity": {"@type": "ItemList", "itemListElement": [
                {"@type": "ListItem", "position": i + 1, "url": SITE + p["url"], "name": p["title"]} for i, p in enumerate(items)]}},
           breadcrumb_ld(crumbs)]
     og = make_og(items[0]["cover"], f"cat-{cat}") if items else "/images/og-image.jpg"
-    html_s = head(f"{name} | VIVIDAD 비비다드", desc, f"/{cat}/", og, jsonld=ld) + header(f"/{cat}/")
-    html_s += f"""<section class="page-head"><div class="inner">{breadcrumb_html(crumbs)}<h1>{name}</h1><p>{desc}</p></div></section>
+    html_s = head(f"{name} | {'VIVIDAD' if en else 'VIVIDAD 비비다드'}", desc, f"{pre}/{cat}/", og, jsonld=ld, lang=lang) + header(f"{pre}/{cat}/", lang)
+    html_s += f"""<section class="page-head"><div class="inner">{breadcrumb_html(crumbs, lang)}<h1>{name}</h1><p>{desc}</p></div></section>
 <section class="section"><div class="inner"><div class="cards">{''.join(card(p) for p in items)}</div></div></section>
 """
-    write(f"/{cat}/", html_s + footer())
+    write(f"{pre}/{cat}/", html_s + footer(lang=lang))
 
 
 def build_home(posts):
@@ -855,7 +904,7 @@ def gallery_photos(posts):
     """Photos used in posts, with their caption and the post they belong to (first use wins)."""
     seen, out = set(), []
     for p in sorted(posts, key=lambda p: p["date"], reverse=True):
-        body = (CONTENT / f"{p['slug']}.md").read_text(encoding="utf-8")
+        body = p["body_md"]
         for alt, pid, cap in re.findall(r'^!\[(.*?)\]\(([\w-]+)(?:\s+"(.*)")?\)\s*$', body, re.M):
             if pid in seen:
                 continue
@@ -864,11 +913,15 @@ def gallery_photos(posts):
     return out
 
 
-def build_gallery(posts):
-    sel = selection_html(SELECTION, "VIVIDAD 사진")
+def build_gallery(posts, lang="ko"):
+    en = lang == "en"
+    pre = "/en" if en else ""
+    room_names = {"sea": "Sea", "mountain": "Mountains", "forest-sky": "Forest & Sky", "heritage": "Heritage & City", "table": "Table"}
+    sel = selection_html(SELECTION_EN, "photograph by VIVIDAD") if en else selection_html(SELECTION, "VIVIDAD 사진")
     photos = gallery_photos(posts)
     rooms, chips = [], []
     for key, name, prefixes in GALLERY_ROOMS:
+        name = room_names[key] if en else name
         items = [x for x in photos if x[0].split("-")[0] in prefixes]
         if not items:
             continue
@@ -879,27 +932,47 @@ def build_gallery(posts):
             f'<figcaption>{esc(cap)}<a href="{p["url"]}">{esc(p["title"].split(":")[0])} →</a></figcaption></figure>'
             for pid, cap, alt, p in items)
         rooms.append(f'<section class="block g-room" id="{key}"><h2>{name}</h2><div class="masonry">{tiles}</div></section>')
+    sel_items = SELECTION_EN if en else SELECTION
     images = [{"@type": "ImageObject", "contentUrl": f"{SITE}/images/fulls/{n}.jpg",
                "thumbnailUrl": f"{SITE}/images/thumbs/{n}.jpg", "name": t,
                "contentLocation": {"@type": "Place", "name": pl}, "creator": {"@id": ORG_ID},
-               "copyrightNotice": f"© {COMPANY} All rights reserved."} for n, t, pl in SELECTION]
-    ld = [{"@type": "ImageGallery", "@id": f"{SITE}/gallery/#gallery", "name": "VIVIDAD 갤러리",
-           "description": "VIVIDAD가 제주와 한국 각지에서 직접 촬영한 사진", "creator": {"@id": ORG_ID},
-           "associatedMedia": images}]
+               "copyrightNotice": f"© {COMPANY} All rights reserved."} for n, t, pl in sel_items]
+    ld = [{"@type": "ImageGallery", "@id": f"{SITE}{pre}/gallery/#gallery", "name": "VIVIDAD Gallery" if en else "VIVIDAD 갤러리",
+           "description": "Photographs taken by VIVIDAD in Jeju and across Korea" if en else "VIVIDAD가 제주와 한국 각지에서 직접 촬영한 사진",
+           "creator": {"@id": ORG_ID}, "associatedMedia": images}]
+    if en:
+        intro = ('<h2>Selection</h2><p class="section-desc">Twelve photographs chosen by VIVIDAD. Tap a photo to see it larger.</p>')
+        more = ('<p>More photographs and short films are in <a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a>, '
+                'VIVIDAD\'s online gallery.</p>')
+        lb = (LIGHTBOX_JS.replace('사진 크게 보기', 'Photo viewer').replace('"닫기"', '"Close"')
+              .replace('"이전 사진"', '"Previous photo"').replace('"다음 사진"', '"Next photo"'))
+        chips_label = "Gallery topics"
+    else:
+        intro = '<h2>셀렉션</h2><p class="section-desc">VIVIDAD가 고른 열두 장의 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p>'
+        more = ('<p>더 많은 사진과 짧은 영상은 VIVIDAD가 운영하는 온라인 갤러리 '
+                '<a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a>에서 볼 수 있습니다.</p>')
+        lb = LIGHTBOX_JS
+        chips_label = "갤러리 주제"
     body = f"""<section class="block">
-<div class="section-row"><div><h2>셀렉션</h2><p class="section-desc">VIVIDAD가 고른 열두 장의 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p></div></div>
+<div class="section-row"><div>{intro}</div></div>
 <div class="g-grid">{sel}</div>
 </section>
-<nav class="g-chips" aria-label="갤러리 주제">{"".join(chips)}</nav>
+<nav class="g-chips" aria-label="{chips_label}">{"".join(chips)}</nav>
 {"".join(rooms)}
 <section class="block g-more">
-<p>더 많은 사진과 짧은 영상은 VIVIDAD가 운영하는 온라인 갤러리 <a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a>에서 볼 수 있습니다.</p>
+{more}
 </section>
-{LIGHTBOX_JS}"""
-    simple_page("/gallery/", f"갤러리 | {SITE_NAME}",
-                "VIVIDAD가 제주와 서울, 부산 등 한국 각지에서 직접 촬영한 바다, 산, 숲과 하늘, 유산, 식탁 사진을 모았습니다.",
-                "갤러리", "VIVIDAD가 제주와 한국 각지에서 직접 촬영한 사진을 주제별로 모았습니다. 사진 아래의 링크를 누르면 사진이 실린 글로 이동합니다.",
-                body, ld_extra=ld, wide=True)
+{lb}"""
+    if en:
+        simple_page("/en/gallery/", "Gallery | VIVIDAD",
+                    "Photographs of the sea, mountains, forest and sky, heritage and food, taken by VIVIDAD in Jeju, Seoul, Busan and across Korea.",
+                    "Gallery", "Photographs taken by VIVIDAD in Jeju and across Korea, grouped by theme. The link under each photo opens the story it appears in.",
+                    body, ld_extra=ld, wide=True, lang="en")
+    else:
+        simple_page("/gallery/", f"갤러리 | {SITE_NAME}",
+                    "VIVIDAD가 제주와 서울, 부산 등 한국 각지에서 직접 촬영한 바다, 산, 숲과 하늘, 유산, 식탁 사진을 모았습니다.",
+                    "갤러리", "VIVIDAD가 제주와 한국 각지에서 직접 촬영한 사진을 주제별로 모았습니다. 사진 아래의 링크를 누르면 사진이 실린 글로 이동합니다.",
+                    body, ld_extra=ld, wide=True)
 
 
 # ---------------------------------------------------------------- English pages
@@ -951,7 +1024,15 @@ SERVICE_FAQ_EN = [
 def build_en(posts):
     # Home
     hero = "sea-001"
-    latest = posts[:3]
+    sections = ""
+    for c, (name, desc) in CATEGORIES_EN.items():
+        items = [p for p in posts if p["category"] == c][:3]
+        if not items:
+            continue
+        sections += f"""<section class="section"><div class="inner">
+<div class="section-row"><div><h2 class="section-title">{name}</h2><p class="section-desc">{desc}</p></div><a class="more" href="/en/{c}/">View all →</a></div>
+<div class="cards">{''.join(card(p) for p in items)}</div></div></section>
+"""
     strip_ids = ["sky-005", "nature-004", "heritage-002", "sea-012", "mountain-007", "sky-002"]
     strip = "".join(f'<a href="/en/gallery/">{img_tag(g, "Photograph by VIVIDAD", "(min-width: 960px) 16vw, 33vw")}</a>' for g in strip_ids)
     ld = [ORG,
@@ -980,10 +1061,7 @@ def build_en(posts):
     <a class="pillar" href="/en/services/#development"><span>03</span><h3>Web &amp; app development</h3><p>We plan and build websites and apps, then connect analytics, ads and search optimization to run them.</p></a>
   </div>
 </div></section>
-<section class="section"><div class="inner">
-<div class="section-row"><div><h2 class="section-title">From our journal</h2><p class="section-desc">Notes on marketing, development, travel and food. The journal is written in Korean.</p></div><a class="more" href="/" lang="ko">Visit the journal →</a></div>
-<div class="cards" lang="ko">{''.join(card(p) for p in latest)}</div></div></section>
-<section class="section gallery-strip"><div class="inner">
+{sections}<section class="section gallery-strip"><div class="inner">
 <div class="section-row"><div><h2 class="section-title">Gallery</h2><p class="section-desc">Photographs taken by VIVIDAD in Jeju and across Korea.</p></div><a class="more" href="/en/gallery/">View the gallery →</a></div>
 <div class="strip">{strip}</div></div></section>
 <section class="section cta-band"><div class="inner">
@@ -1125,24 +1203,6 @@ def build_en(posts):
                 "Contact", "Tell us about your marketing campaign, web or app project, or partnership idea.", body,
                 [{"@type": "ContactPage", "url": f"{SITE}/en/contact/", "name": "Contact VIVIDAD", "inLanguage": "en"}], lang="en")
 
-    # Gallery
-    images = [{"@type": "ImageObject", "contentUrl": f"{SITE}/images/fulls/{n}.jpg",
-               "thumbnailUrl": f"{SITE}/images/thumbs/{n}.jpg", "name": t,
-               "contentLocation": {"@type": "Place", "name": pl}, "creator": {"@id": ORG_ID}} for n, t, pl in SELECTION_EN]
-    body = f"""<section class="block">
-<div class="section-row"><div><h2>Selection</h2><p class="section-desc">Twelve photographs chosen by VIVIDAD. Tap a photo to see it larger.</p></div></div>
-<div class="g-grid">{selection_html(SELECTION_EN, "photograph by VIVIDAD")}</div>
-</section>
-<section class="block g-more">
-<p>More photographs, grouped by sea, mountains, forest and sky, heritage and food, are in the <a href="/gallery/" lang="ko">Korean gallery</a>. For photographs and short films with English captions, visit <a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a>, VIVIDAD's online gallery.</p>
-</section>
-{LIGHTBOX_JS.replace('사진 크게 보기', 'Photo viewer').replace('"닫기"', '"Close"').replace('"이전 사진"', '"Previous photo"').replace('"다음 사진"', '"Next photo"')}"""
-    simple_page("/en/gallery/", "Gallery | VIVIDAD",
-                "Photographs taken by VIVIDAD in Jeju, Seoul, Busan and across Korea.",
-                "Gallery", "Photographs taken by VIVIDAD in Jeju and across Korea.", body,
-                [{"@type": "ImageGallery", "@id": f"{SITE}/en/gallery/#gallery", "name": "VIVIDAD Gallery",
-                  "creator": {"@id": ORG_ID}, "associatedMedia": images}], lang="en", wide=True)
-
     # Privacy
     body = f"""<section class="block prose">
 <p>{COMPANY} ("the Company") values the personal information of people who use vividad.net ("the Site") and complies with the Personal Information Protection Act of Korea and related laws. This policy explains what information the Site processes and how.</p>
@@ -1195,8 +1255,10 @@ def build_404():
 def build_sitemap(posts, today):
     urls = [("/", today), ("/about/", today), ("/services/", today), ("/contact/", today), ("/privacy/", PRIVACY_UPDATED),
             ("/gallery/", today), ("/family/", today)]
-    urls += [(LANG_PAIRS[k], PRIVACY_UPDATED if k == "/privacy/" else today) for k in LANG_PAIRS]
     urls += [(f"/{c}/", today) for c in CATEGORIES]
+    urls += [(f"/en{u}", PRIVACY_UPDATED if u == "/privacy/" else today)
+             for u in ("/", "/about/", "/services/", "/contact/", "/privacy/", "/gallery/")]
+    urls += [(f"/en/{c}/", today) for c in CATEGORIES_EN]
     urls += [(p["url"], p.get("updated", p["date"])) for p in posts]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>" for u, d in urls]
@@ -1230,11 +1292,11 @@ def build_feed(posts):
     (ROOT / "feed.xml").write_text(feed, encoding="utf-8", newline="\n")
 
 
-def build_llms(posts, today):
+def build_llms(posts, today, posts_en=()):
     lines = [
         "# VIVIDAD (비비다드)",
         "",
-        "> VIVIDAD Co., Ltd. (비비다드) is a Korean company working in digital performance marketing, ad tech, and web and app service development. Slogan: OUR EXPERIENCE YOUR SUCCESS. The site also publishes a Korean-language blog with marketing insights, development notes, travel photo essays and food records. All photographs are original works by VIVIDAD.",
+        "> VIVIDAD Co., Ltd. (비비다드) is a Korean company working in digital performance marketing, ad tech, and web and app service development. Slogan: OUR EXPERIENCE YOUR SUCCESS. The site also publishes a blog (Korean, with English versions under /en/) with marketing insights, development notes, travel photo essays and food records. All photographs are original works by VIVIDAD.",
         "",
         "## Key facts",
         f"- Company: {COMPANY} (비비다드)",
@@ -1242,7 +1304,7 @@ def build_llms(posts, today):
         f"- Contact: {SITE}/contact/",
         "- Jeju Headquarters (제주도 본사): 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)",
         "- Seoul Office (서울 사무소): 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)",
-        "- Language: Korean",
+        "- Languages: Korean (main), English (/en/)",
         "",
         "## Business",
         "- Digital performance marketing: media and campaign agency, app user acquisition (UA), search ads, banner/display ads, smart store SEO, viral marketing, out-of-home (OOH).",
@@ -1255,7 +1317,7 @@ def build_llms(posts, today):
         f"- [Services]({SITE}/services/): marketing, ad tech, web and app development, FAQ",
         f"- [Contact]({SITE}/contact/): inquiry form",
         f"- [Gallery]({SITE}/gallery/): photographs by VIVIDAD",
-        f"- [English site]({SITE}/en/): company, services, gallery and contact pages in English",
+        f"- [English site]({SITE}/en/): the whole site in English (company pages, blog posts, gallery)",
         f"- [Privacy Policy]({SITE}/privacy/)",
         "",
         "## Services operated by VIVIDAD",
@@ -1269,6 +1331,12 @@ def build_llms(posts, today):
         lines += [f"## {name} ({SITE}/{c}/)", ""]
         lines += [f"- [{p['title']}]({SITE}{p['url']}): {p['description']}" for p in items]
         lines.append("")
+    for c, (name, desc) in CATEGORIES_EN.items():
+        items = [p for p in posts_en if p["category"] == c]
+        if items:
+            lines += [f"## {name}, English ({SITE}/en/{c}/)", ""]
+            lines += [f"- [{p['title']}]({SITE}{p['url']}): {p['description']}" for p in items]
+            lines.append("")
     lines += [f"_Last updated: {today}_", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
@@ -1300,10 +1368,17 @@ def main():
     if args.photos:
         copy_photos(args.photos, scan_photo_ids(posts))
     today = max([p.get("updated", p["date"]) for p in posts] + [PRIVACY_UPDATED])
+    posts_en = [e for e in (read_post_en(p) for p in posts) if e]
+    for e in posts_en:
+        LANG_PAIRS[f"/{e['category']}/{e['slug']}/"] = e["url"]
+        LANG_PAIRS_REV[e["url"]] = f"/{e['category']}/{e['slug']}/"
     for p in posts:
         build_post(p, posts)
+    for e in posts_en:
+        build_post(e, posts_en)
     for c in CATEGORIES:
         build_category(c, posts)
+        build_category(c, posts_en, "en")
     build_home(posts)
     build_about()
     build_services()
@@ -1311,13 +1386,16 @@ def main():
     build_privacy()
     build_family()
     build_gallery(posts)
-    build_en(posts)
+    build_gallery(posts_en, "en")
+    build_en(posts_en)
     build_404()
-    build_sitemap(posts, today)
+    build_sitemap(posts + posts_en, today)
     build_feed(posts)
-    build_llms(posts, today)
+    build_llms(posts, today, posts_en)
     for p in posts:
         print(f"{p['url']:<45} {p['chars']:>5} chars  {len(p['photos'])} photos")
+    missing = [p["slug"] for p in posts if not (CONTENT_EN / f"{p['slug']}.md").exists()]
+    print(f"English posts: {len(posts_en)}/{len(posts)}" + (f"  missing: {', '.join(missing)}" if missing else ""))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WR3G9X2Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<title>Building AD Safari: How to Make a Photo Gallery Site Light and Fast | Dev Notes | VIVIDAD</title>
+<meta name="description" content="The principles VIVIDAD set while building AD Safari, its photo and video gallery. Room structure, WebP conversion, removing location data, compressing short films and serverless deployment.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="VIVIDAD Co., Ltd.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://vividad.net/en/dev/building-ad-safari/">
+<link rel="alternate" hreflang="ko" href="https://vividad.net/dev/building-ad-safari/">
+<link rel="alternate" hreflang="en" href="https://vividad.net/en/dev/building-ad-safari/">
+<link rel="alternate" hreflang="x-default" href="https://vividad.net/dev/building-ad-safari/">
+
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/images/vividad_CI_r.png">
+<link rel="alternate" type="application/rss+xml" title="VIVIDAD 비비다드" href="https://vividad.net/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VIVIDAD 비비다드">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:url" content="https://vividad.net/en/dev/building-ad-safari/">
+<meta property="og:title" content="Building AD Safari: How to Make a Photo Gallery Site Light and Fast | Dev Notes | VIVIDAD">
+<meta property="og:description" content="The principles VIVIDAD set while building AD Safari, its photo and video gallery. Room structure, WebP conversion, removing location data, compressing short films and serverless deployment.">
+<meta property="og:image" content="https://vividad.net/images/og/dev-building-ad-safari.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building AD Safari: How to Make a Photo Gallery Site Light and Fast | Dev Notes | VIVIDAD">
+<meta name="twitter:description" content="The principles VIVIDAD set while building AD Safari, its photo and video gallery. Room structure, WebP conversion, removing location data, compressing short films and serverless deployment.">
+<meta name="twitter:image" content="https://vividad.net/images/og/dev-building-ad-safari.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261216-4">
+<meta property="article:published_time" content="2026-12-10">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://vividad.net/en/dev/building-ad-safari/#post", "headline": "Building AD Safari: How to Make a Photo Gallery Site Light and Fast", "description": "The principles VIVIDAD set while building AD Safari, its photo and video gallery. Room structure, WebP conversion, removing location data, compressing short films and serverless deployment.", "datePublished": "2026-12-10", "dateModified": "2026-12-16", "inLanguage": "en", "mainEntityOfPage": "https://vividad.net/en/dev/building-ad-safari/", "author": {"@id": "https://vividad.net/#organization"}, "publisher": {"@id": "https://vividad.net/#organization"}, "image": ["https://vividad.net/images/blog/mountain-007.webp", "https://vividad.net/images/blog/heritage-001.webp", "https://vividad.net/images/blog/sky-005.webp"], "articleSection": "Dev Notes", "keywords": "AD Safari, photo gallery, WebP, image optimization, web development", "wordCount": 3443}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vividad.net/en/"}, {"@type": "ListItem", "position": 2, "name": "Dev Notes", "item": "https://vividad.net/en/dev/"}, {"@type": "ListItem", "position": 3, "name": "Building AD Safari: How to Make a Photo Gallery Site Light and Fast", "item": "https://vividad.net/en/dev/building-ad-safari/"}]}, {"@type": "Organization", "@id": "https://vividad.net/#organization", "name": "VIVIDAD Co., Ltd.", "alternateName": ["VIVIDAD", "비비다드", "비비다드(VIVIDAD)"], "url": "https://vividad.net/", "logo": "https://vividad.net/images/vividad_CI_r.png", "slogan": "OUR EXPERIENCE YOUR SUCCESS", "description": "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다.", "address": [{"@type": "PostalAddress", "name": "Seoul Office (서울 사무소)", "streetAddress": "디지털로31길 12, 2층", "addressLocality": "구로구", "addressRegion": "서울특별시", "addressCountry": "KR"}, {"@type": "PostalAddress", "name": "Jeju Headquarters (제주도 본사)", "streetAddress": "한림읍 귀덕로 82, 2층", "addressLocality": "제주시", "addressRegion": "제주특별자치도", "addressCountry": "KR"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://vividad.net/contact/", "availableLanguage": ["Korean", "English"]}, "knowsAbout": ["디지털 퍼포먼스 마케팅", "앱 이용자 확보(UA)", "검색광고", "배너광고", "애드테크", "웹 개발", "앱 개발", "검색엔진 최적화"], "brand": {"@type": "Brand", "name": "AD Safari", "url": "https://ad-safari.co.kr/"}}]}</script>
+<meta name="google-adsense-account" content="ca-pub-6427444964110240">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6427444964110240" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="/en/" aria-label="VIVIDAD home"><img src="/images/vividad_CI_r.png" alt="VIVIDAD" width="360" height="254"></a>
+    <nav class="site-nav" aria-label="Main menu"><ul><li><a href="/en/about/">About</a></li><li><a href="/en/services/">Services</a></li><li><a href="/en/insights/">Insights</a></li><li><a href="/en/dev/" aria-current="page">Dev Notes</a></li><li><a href="/en/travel/">Travel</a></li><li><a href="/en/food/">Food</a></li><li><a href="/en/gallery/">Gallery</a></li><li><a href="/en/contact/">Contact</a></li></ul></nav>
+    <a class="lang-switch" href="/dev/building-ad-safari/" hreflang="ko" lang="ko" title="한국어">KO</a>
+  </div>
+</header>
+<main id="content">
+<article class="post">
+  <header class="post-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <a href="/en/dev/">Dev Notes</a> <span aria-hidden="true">/</span> <span aria-current="page">Building AD Safari: How to Make a Photo Gallery Site Light and Fast</span></nav>
+    <p class="post-cat"><a href="/en/dev/">Dev Notes</a></p>
+    <h1>Building AD Safari: How to Make a Photo Gallery Site Light and Fast</h1>
+    <p class="post-lead">The principles VIVIDAD set while building AD Safari, its photo and video gallery. Room structure, WebP conversion, removing location data, compressing short films and serverless deployment.</p>
+    <p class="post-meta"><time datetime="2026-12-10">2026.12.10</time> · VIVIDAD · 3 min read</p>
+  </header>
+  <figure class="post-cover"><img src="/images/blog/mountain-007-sm.webp" srcset="/images/blog/mountain-007-sm.webp 900w, /images/blog/mountain-007.webp 2000w" sizes="(min-width: 1100px) 1040px, 100vw" width="2000" height="1500" alt="Building AD Safari: How to Make a Photo Gallery Site Light and Fast" fetchpriority="high"></figure>
+  <div class="post-body">
+    <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#concept-an-exhibition-not-a-website">Concept: an exhibition, not a website</a></li><li><a href="#photos-as-webp-in-two-sizes">Photos as WebP in two sizes</a></li><li><a href="#always-remove-location-data">Always remove location data</a></li><li><a href="#short-films-silent-and-under-3-mb">Short films: silent and under 3 MB</a></li><li><a href="#pages-are-built-by-a-script">Pages are built by a script</a></li><li><a href="#serverless-deployment">Serverless deployment</a></li><li><a href="#wrapping-up">Wrapping up</a></li></ol></nav>
+    <p><a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a> is an online photo and video gallery that VIVIDAD builds and runs itself. Under the title &quot;Light &amp; Distance,&quot; it shows photographs and short films taken in Jeju and across Korea from 2016 to 2026, divided into seven rooms. This post covers the principles we set to make a photo-centered site light and fast.</p>
+<figure><img src="/images/blog/mountain-007-sm.webp" srcset="/images/blog/mountain-007-sm.webp 900w, /images/blog/mountain-007.webp 2000w" sizes="(min-width: 760px) 720px, 100vw" width="2000" height="1500" alt="A highland path in Jeju" loading="lazy" decoding="async"><figcaption>A photograph hanging in AD Safari&#x27;s Mountain room. Yeongsil Trail, Hallasan, Jeju</figcaption></figure>
+<h2 id="concept-an-exhibition-not-a-website">Concept: an exhibition, not a website</h2>
+<p>From the start, AD Safari was planned not as &quot;a website with many photos&quot; but as &quot;an online exhibition.&quot; So its structure follows a museum.</p>
+<ul><li><strong>Entrance</strong>: The title, a featured film, a short introduction to the exhibition and a guide to the rooms.</li><li><strong>Rooms</strong>: Seven rooms, Mountain, Sea, Forest &amp; Water, Sky, Heritage, City and Table, each on its own page.</li><li><strong>Labels</strong>: Every work has a label with its number, title, place and year, and medium (photograph or film).</li><li><strong>Viewing</strong>: Tap a work to see it full screen, and at the end of each room there is a way to the previous and next rooms.</li></ul>
+<p>The design uses generous whitespace and a calm tone with no slanted type. The goal was to keep everything else on the screen as quiet as possible so the photographs are the main character.</p>
+<figure><img src="/images/blog/heritage-001-sm.webp" srcset="/images/blog/heritage-001-sm.webp 675w, /images/blog/heritage-001.webp 1500w" sizes="(min-width: 760px) 720px, 100vw" width="1500" height="2000" alt="The sky seen from under the eaves" loading="lazy" decoding="async"><figcaption>A scene from the Heritage room</figcaption></figure>
+<h2 id="photos-as-webp-in-two-sizes">Photos as WebP in two sizes</h2>
+<p>An original photo can be several MB. Uploaded as-is, opening one room would take tens of MB. So a conversion script turns every photo into WebP files in two sizes.</p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Size</th><th>Use</th></tr></thead><tbody><tr><td>Large image</td><td>Up to 2000px on the long side</td><td>Full-screen viewing</td></tr><tr><td>Small image</td><td>Up to 900px on the long side</td><td>Room listings</td></tr></tbody></table></div>
+<p>We use <code>srcset</code> so the browser picks the file that fits the screen, and photos not yet on screen load later (<code>loading=&quot;lazy&quot;</code>). Photos smaller than the target are never upscaled.</p>
+<h2 id="always-remove-location-data">Always remove location data</h2>
+<p>Photos taken with a smartphone contain EXIF data, including the shooting location (GPS). Even among landscape shots, photos taken near home or a hotel can slip in, so the conversion removes all EXIF. If the orientation data disappears with it, portrait photos show up sideways, so the script rotates them upright before saving.</p>
+<aside class="note">The original files are never modified; the conversion script always works on copies. Originals are not uploaded to the repository and are stored separately.</aside>
+<h2 id="short-films-silent-and-under-3-mb">Short films: silent and under 3 MB</h2>
+<p>Films play silently on a loop, like video works in an exhibition hall. To keep file sizes small, we set these rules.</p>
+<ul><li>MP4 with the H.264 codec, no audio track</li><li>About 3 MB or less per film</li><li>Higher compression for scenes with a lot of motion, such as petals or leaves</li><li>A separate poster image for the first frame, so there is no blank screen before the film loads</li></ul>
+<h2 id="pages-are-built-by-a-script">Pages are built by a script</h2>
+<p>The list of works is kept as data inside a single Python script. To add a new work, convert the photo, add the title, place and year to the list, and run the script. Along with each room page, the script automatically creates:</p>
+<ul><li>A sitemap including photo and video information</li><li>Structured data with image and video information for each work</li><li>A summary file for AI search (llms.txt)</li><li>Link preview images for each room</li></ul>
+<p>The fewer files people manage by hand, the fewer mistakes there are.</p>
+<h2 id="serverless-deployment">Serverless deployment</h2>
+<p>AD Safari is deployed on Cloudflare Workers. Static files are delivered quickly from a global network, and the few rules we need are handled with a little code.</p>
+<ul><li><code>http://</code> requests and the <code>www</code> address go to the canonical address (<code>https://ad-safari.co.kr</code>) in a single redirect</li><li>Addresses ending in <code>.html</code> go to the address without the extension</li><li>Changes merged into the main branch deploy automatically</li></ul>
+<p>The key was handling redirects in one step so search engines see only one canonical address.</p>
+<figure><img src="/images/blog/sky-005-sm.webp" srcset="/images/blog/sky-005-sm.webp 900w, /images/blog/sky-005.webp 2000w" sizes="(min-width: 760px) 720px, 100vw" width="2000" height="1500" alt="Sunset in Jeju" loading="lazy" decoding="async"><figcaption>A scene from the Sky room. Hallim, Jeju</figcaption></figure>
+<h2 id="wrapping-up">Wrapping up</h2>
+<p>In the end, the quality of a photo-centered site comes down to how lightly and quietly it shows the photographs. Images at the right size, location data removed, short and light films, and pages and search information generated automatically. We applied the same principles to the vividad.net blog.</p>
+<p>All of AD Safari&#x27;s works can be seen at <a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">ad-safari.co.kr</a>. If you need a similar site, <a href="/en/contact/">get in touch</a>.</p>
+    <ul class="tags"><li>#AD Safari</li><li>#photo gallery</li><li>#WebP</li><li>#image optimization</li><li>#web development</li></ul>
+    <aside class="author">
+      <img src="/images/vividad_CI_r.png" alt="" width="360" height="254">
+      <div><p><strong>VIVIDAD</strong></p><p>A Korean company in digital performance marketing, ad tech, and web and app development. The words and photographs are by VIVIDAD.</p><p><a href="/en/about/">About</a> · <a href="/en/contact/">Contact</a></p></div>
+    </aside>
+  </div>
+</article>
+<section class="section related"><div class="inner"><h2 class="section-title">Read next</h2><div class="cards"><article class="card">
+  <a href="/en/dev/adsense-ads-txt-guide/">
+    <div class="card-img"><img src="/images/blog/sky-006-sm.webp" srcset="/images/blog/sky-006-sm.webp 900w, /images/blog/sky-006.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="2000" alt="Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Dev Notes</p>
+      <h3>Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See</h3>
+      <p class="card-desc">How to set up ads.txt during AdSense approval, and what messages like &quot;Not found&quot; and &quot;Low value content&quot; mean and how to respond, from our own experience.</p>
+      <p class="card-date"><time datetime="2026-12-16">2026.12.16</time></p>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/en/dev/geo-generative-engine-optimization/">
+    <div class="card-img"><img src="/images/blog/city-002-sm.webp" srcset="/images/blog/city-002-sm.webp 900w, /images/blog/city-002.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="1500" alt="GEO (Generative Engine Optimization): Making a Site AI Answers Cite" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Dev Notes</p>
+      <h3>GEO (Generative Engine Optimization): Making a Site AI Answers Cite</h3>
+      <p class="card-desc">Search where AI writes the answer, such as ChatGPT, Perplexity and Google&#x27;s AI Overviews, keeps growing. The basics of GEO, helping AI understand and cite your site accurately.</p>
+      <p class="card-date"><time datetime="2026-12-14">2026.12.14</time></p>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/en/dev/content-seo-basics/">
+    <div class="card-img"><img src="/images/blog/sky-001-sm.webp" srcset="/images/blog/sky-001-sm.webp 900w, /images/blog/sky-001.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="1500" alt="SEO Basics for Content Sites: What Makes a Page Search Engines Like" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Dev Notes</p>
+      <h3>SEO Basics for Content Sites: What Makes a Page Search Engines Like</h3>
+      <p class="card-desc">Titles and URL structure, internal links, image optimization, page speed and author information. The on-page SEO we applied while turning our company site into a content site.</p>
+      <p class="card-date"><time datetime="2026-12-12">2026.12.12</time></p>
+    </div>
+  </a>
+</article></div></div></section>
+<div class="inner footer-ad"><aside class="coupang" aria-label="Advertisement">
+<p class="ad-label">AD</p>
+<div class="coupang-frame" data-src="https://ads-partners.coupang.com/widgets.html?id=581548&template=carousel&trackingCode=AF2928715&subId=ADSafariDSP"></div>
+<p class="ad-note">This area is part of the Coupang Partners program, and we may earn a commission from it.</p>
+</aside></div>
+<script>
+(function(){
+  var boxes=document.querySelectorAll('.coupang-frame');
+  function size(w){ return w>=720 ? [w,160] : (w>=480 ? [w,220] : [w,300]); }
+  function render(box){
+    var w=Math.min(Math.floor(box.clientWidth),1000); if(w<200) return;
+    var s=size(w); if(box.dataset.w==s[0]+'x'+s[1]) return;
+    box.dataset.w=s[0]+'x'+s[1];
+    box.innerHTML='<iframe src="'+box.dataset.src+'&width='+s[0]+'&height='+s[1]+'&tsource=" width="'+s[0]+'" height="'+s[1]+'" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품"></iframe>';
+  }
+  var t; function all(){ boxes.forEach(render); }
+  all(); window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(all,300); });
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-name">VIVIDAD Co., Ltd.</p>
+        <p class="footer-tag">OUR EXPERIENCE YOUR SUCCESS</p>
+        <ul class="footer-office"><li><strong>Jeju HQ</strong> 2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do, Republic of Korea</li><li><strong>Seoul Office</strong> 2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea</li></ul>
+      </div>
+      <nav class="footer-nav" aria-label="Footer menu"><ul><li><a href="/en/about/">About</a></li><li><a href="/en/services/">Services</a></li><li><a href="/en/insights/">Insights</a></li><li><a href="/en/dev/">Dev Notes</a></li><li><a href="/en/travel/">Travel</a></li><li><a href="/en/food/">Food</a></li><li><a href="/en/gallery/">Gallery</a></li><li><a href="/en/contact/">Contact</a></li><li><a href="/en/privacy/">Privacy</a></li><li><a href="/" lang="ko">한국어</a></li></ul></nav>
+    </div>
+    <p class="photo-copyright">All photographs on this site are original works by VIVIDAD. Unauthorized reproduction or use is prohibited.</p>
+    <div class="footer-meta">
+      <p>&copy; 2026 by VIVIDAD Co., Ltd. All rights reserved.</p>
+      <details class="family-site">
+        <summary>Family Site</summary>
+        <ul>
+          <li><a href="https://vividad.net/">VIVIDAD</a></li>
+          <li><a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # VIVIDAD (비비다드)
 
-> VIVIDAD Co., Ltd. (비비다드) is a Korean company working in digital performance marketing, ad tech, and web and app service development. Slogan: OUR EXPERIENCE YOUR SUCCESS. The site also publishes a Korean-language blog with marketing insights, development notes, travel photo essays and food records. All photographs are original works by VIVIDAD.
+> VIVIDAD Co., Ltd. (비비다드) is a Korean company working in digital performance marketing, ad tech, and web and app service development. Slogan: OUR EXPERIENCE YOUR SUCCESS. The site also publishes a blog (Korean, with English versions under /en/) with marketing insights, development notes, travel photo essays and food records. All photographs are original works by VIVIDAD.
 
 ## Key facts
 - Company: VIVIDAD Co., Ltd. (비비다드)
@@ -8,7 +8,7 @@
 - Contact: https://vividad.net/contact/
 - Jeju Headquarters (제주도 본사): 제주특별자치도 제주시 한림읍 귀덕로 82, 2층 (2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do)
 - Seoul Office (서울 사무소): 서울특별시 구로구 디지털로31길 12, 2층 (2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul)
-- Language: Korean
+- Languages: Korean (main), English (/en/)
 
 ## Business
 - Digital performance marketing: media and campaign agency, app user acquisition (UA), search ads, banner/display ads, smart store SEO, viral marketing, out-of-home (OOH).
@@ -21,7 +21,7 @@
 - [Services](https://vividad.net/services/): marketing, ad tech, web and app development, FAQ
 - [Contact](https://vividad.net/contact/): inquiry form
 - [Gallery](https://vividad.net/gallery/): photographs by VIVIDAD
-- [English site](https://vividad.net/en/): company, services, gallery and contact pages in English
+- [English site](https://vividad.net/en/): the whole site in English (company pages, blog posts, gallery)
 - [Privacy Policy](https://vividad.net/privacy/)
 
 ## Services operated by VIVIDAD
@@ -55,5 +55,34 @@
 - [여름 국수 기록: 콩국수, 냉면, 비빔국수, 그리고 칼국수](https://vividad.net/food/summer-noodles/): 고소한 콩국수부터 시원한 냉면, 새콤달콤한 비빔국수, 뜨끈한 칼국수까지. 길 위에서 먹은 국수 사진과 함께 종류별 특징과 맛있게 먹는 법을 정리했습니다.
 - [제주에서 먹은 음식들: 바다의 맛부터 녹차 디저트까지](https://vividad.net/food/jeju-food-records/): 회와 해산물, 고등어구이와 생선조림, 메밀국수, 만두국, 김밥, 팥빙수와 녹차 디저트까지. VIVIDAD가 제주에서 먹은 음식들을 사진으로 기록했습니다.
 - [고기 굽는 날: 삼겹살, 목살, 소고기 부위별로 맛있게 굽는 법](https://vividad.net/food/korean-bbq-cuts/): 삼겹살과 오겹살, 목살, 항정살, 소고기까지. 직접 구워 먹은 고기 사진과 함께 부위별 특징과 맛있게 굽는 요령, 곁들임 음식을 정리했습니다.
+
+## Insights, English (https://vividad.net/en/insights/)
+
+- [Ad Creative A/B Testing: How to Get Results You Can Trust](https://vividad.net/en/insights/creative-ab-testing/): Write a hypothesis, change one thing at a time, get enough sample and time, and record the results. The basic principles of testing ad creatives properly.
+- [App Marketing Metrics: Why You Need to Read CPI, ROAS, and Retention Together](https://vividad.net/en/insights/app-marketing-metrics/): What CPI, CPA, ROAS, LTV and retention mean, how to calculate them, and how to read them together when running app ad campaigns.
+- [How to Choose Ad Media: Selection Criteria by Goal](https://vividad.net/en/insights/choosing-ad-channels/): Search ads, banner and display, video, social, app install campaigns and out-of-home. How to choose media that fit your advertising goal and your customer's stage.
+
+## Dev Notes, English (https://vividad.net/en/dev/)
+
+- [Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You'll Often See](https://vividad.net/en/dev/adsense-ads-txt-guide/): How to set up ads.txt during AdSense approval, and what messages like "Not found" and "Low value content" mean and how to respond, from our own experience.
+- [GEO (Generative Engine Optimization): Making a Site AI Answers Cite](https://vividad.net/en/dev/geo-generative-engine-optimization/): Search where AI writes the answer, such as ChatGPT, Perplexity and Google's AI Overviews, keeps growing. The basics of GEO, helping AI understand and cite your site accurately.
+- [SEO Basics for Content Sites: What Makes a Page Search Engines Like](https://vividad.net/en/dev/content-seo-basics/): Titles and URL structure, internal links, image optimization, page speed and author information. The on-page SEO we applied while turning our company site into a content site.
+- [Building AD Safari: How to Make a Photo Gallery Site Light and Fast](https://vividad.net/en/dev/building-ad-safari/): The principles VIVIDAD set while building AD Safari, its photo and video gallery. Room structure, WebP conversion, removing location data, compressing short films and serverless deployment.
+- [Managing GA4 and Clarity with One Google Tag Manager Container](https://vividad.net/en/dev/gtm-ga4-clarity/): How we moved Google Analytics and Microsoft Clarity code from our pages into Google Tag Manager. The order, the setup, and how to avoid double counting.
+- [From Google and Naver Registration to AI Search: A Checklist for a New Site](https://vividad.net/en/dev/search-and-ai-search-setup/): Registering with Search Console and Naver Search Advisor, submitting sitemaps, structured data, reading the redirect reports, and llms.txt. How we got a new site visible in search.
+
+## Travel, English (https://vividad.net/en/travel/)
+
+- [The Colors of Jeju's Sea, a Record of How It Changes by Season and Hour](https://vividad.net/en/travel/jeju-sea-colors/): Shallow emerald water, black basalt shores, and squid drying by the harbor. Photographs of the sea that VIVIDAD took in Jeju, with tips for enjoying it.
+- [Jeju's Forests and Skies, a Walk Through Green and Sunset in Photographs](https://vividad.net/en/travel/jeju-forest-and-sky/): Cedar forest trails and gotjawal, waterfalls and green tea fields, canola flowers, lenticular clouds, rainbows and sunsets. Photographs of Jeju's forests and skies by VIVIDAD.
+- [Hiking in Seoul: Yeonjudae on Gwanaksan and the Fortress Wall on Inwangsan](https://vividad.net/en/travel/seoul-city-hiking/): Two rocky mountains in Seoul you can reach by subway. Gwanaksan's Yeonjudae hermitage on a cliff, and the Inwangsan trail that climbs along the Seoul City Wall, in photographs.
+- [Walking the Walls of Suwon Hwaseong in Autumn, a Design from 200 Years Ago](https://vividad.net/en/travel/suwon-hwaseong-autumn/): Photographs from an autumn walk along the walls of Suwon Hwaseong Fortress, with its history, gates and structures, and tips for walking it.
+- [Time with the Pensive Bodhisattvas in the National Museum of Korea's Room of Quiet Contemplation](https://vividad.net/en/travel/national-museum-pensive-bodhisattva/): The Room of Quiet Contemplation, built for just two pensive bodhisattva statues, plus a Silla gold crown and a horse-rider vessel. A slow day at the National Museum of Korea in photographs.
+
+## Food, English (https://vividad.net/en/food/)
+
+- [Summer Noodle Notes: Kongguksu, Naengmyeon, Bibim-guksu, and Kalguksu](https://vividad.net/en/food/summer-noodles/): From nutty kongguksu to icy naengmyeon, sweet and spicy bibim-guksu and warm kalguksu. Korean noodles we ate along the way, with what makes each one different and how to enjoy them.
+- [What We Ate in Jeju, from the Taste of the Sea to Green Tea Desserts](https://vividad.net/en/food/jeju-food-records/): Raw fish and seafood, grilled mackerel and braised fish, buckwheat noodles, dumpling soup, gimbap, patbingsu and green tea desserts. The food VIVIDAD ate in Jeju, in photographs.
+- [Korean BBQ Day: How to Grill Samgyeopsal, Moksal, and Beef by Cut](https://vividad.net/en/food/korean-bbq-cuts/): Samgyeopsal and ogyeopsal, moksal, hangjeongsal and beef. Photographs of Korean barbecue we grilled ourselves, with the characteristics of each cut, grilling tips and side dishes.
 
 _Last updated: 2026-12-16_

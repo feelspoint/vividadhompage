@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WR3G9X2Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<title>Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See | Dev Notes | VIVIDAD</title>
+<meta name="description" content="How to set up ads.txt during AdSense approval, and what messages like &quot;Not found&quot; and &quot;Low value content&quot; mean and how to respond, from our own experience.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="VIVIDAD Co., Ltd.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://vividad.net/en/dev/adsense-ads-txt-guide/">
+<link rel="alternate" hreflang="ko" href="https://vividad.net/dev/adsense-ads-txt-guide/">
+<link rel="alternate" hreflang="en" href="https://vividad.net/en/dev/adsense-ads-txt-guide/">
+<link rel="alternate" hreflang="x-default" href="https://vividad.net/dev/adsense-ads-txt-guide/">
+
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/images/vividad_CI_r.png">
+<link rel="alternate" type="application/rss+xml" title="VIVIDAD 비비다드" href="https://vividad.net/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VIVIDAD 비비다드">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:url" content="https://vividad.net/en/dev/adsense-ads-txt-guide/">
+<meta property="og:title" content="Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See | Dev Notes | VIVIDAD">
+<meta property="og:description" content="How to set up ads.txt during AdSense approval, and what messages like &quot;Not found&quot; and &quot;Low value content&quot; mean and how to respond, from our own experience.">
+<meta property="og:image" content="https://vividad.net/images/og/dev-adsense-ads-txt-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See | Dev Notes | VIVIDAD">
+<meta name="twitter:description" content="How to set up ads.txt during AdSense approval, and what messages like &quot;Not found&quot; and &quot;Low value content&quot; mean and how to respond, from our own experience.">
+<meta name="twitter:image" content="https://vividad.net/images/og/dev-adsense-ads-txt-guide.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261216-4">
+<meta property="article:published_time" content="2026-12-16">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://vividad.net/en/dev/adsense-ads-txt-guide/#post", "headline": "Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You'll Often See", "description": "How to set up ads.txt during AdSense approval, and what messages like \"Not found\" and \"Low value content\" mean and how to respond, from our own experience.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en", "mainEntityOfPage": "https://vividad.net/en/dev/adsense-ads-txt-guide/", "author": {"@id": "https://vividad.net/#organization"}, "publisher": {"@id": "https://vividad.net/#organization"}, "image": ["https://vividad.net/images/blog/sky-006.webp"], "articleSection": "Dev Notes", "keywords": "AdSense, ads.txt, app-ads.txt, AdMob, website monetization", "wordCount": 3527}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vividad.net/en/"}, {"@type": "ListItem", "position": 2, "name": "Dev Notes", "item": "https://vividad.net/en/dev/"}, {"@type": "ListItem", "position": 3, "name": "Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You'll Often See", "item": "https://vividad.net/en/dev/adsense-ads-txt-guide/"}]}, {"@type": "Organization", "@id": "https://vividad.net/#organization", "name": "VIVIDAD Co., Ltd.", "alternateName": ["VIVIDAD", "비비다드", "비비다드(VIVIDAD)"], "url": "https://vividad.net/", "logo": "https://vividad.net/images/vividad_CI_r.png", "slogan": "OUR EXPERIENCE YOUR SUCCESS", "description": "비비다드(VIVIDAD)는 디지털 퍼포먼스 마케팅, 애드테크, 웹·앱 서비스 개발을 하는 회사입니다.", "address": [{"@type": "PostalAddress", "name": "Seoul Office (서울 사무소)", "streetAddress": "디지털로31길 12, 2층", "addressLocality": "구로구", "addressRegion": "서울특별시", "addressCountry": "KR"}, {"@type": "PostalAddress", "name": "Jeju Headquarters (제주도 본사)", "streetAddress": "한림읍 귀덕로 82, 2층", "addressLocality": "제주시", "addressRegion": "제주특별자치도", "addressCountry": "KR"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://vividad.net/contact/", "availableLanguage": ["Korean", "English"]}, "knowsAbout": ["디지털 퍼포먼스 마케팅", "앱 이용자 확보(UA)", "검색광고", "배너광고", "애드테크", "웹 개발", "앱 개발", "검색엔진 최적화"], "brand": {"@type": "Brand", "name": "AD Safari", "url": "https://ad-safari.co.kr/"}}]}</script>
+<meta name="google-adsense-account" content="ca-pub-6427444964110240">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6427444964110240" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="/en/" aria-label="VIVIDAD home"><img src="/images/vividad_CI_r.png" alt="VIVIDAD" width="360" height="254"></a>
+    <nav class="site-nav" aria-label="Main menu"><ul><li><a href="/en/about/">About</a></li><li><a href="/en/services/">Services</a></li><li><a href="/en/insights/">Insights</a></li><li><a href="/en/dev/" aria-current="page">Dev Notes</a></li><li><a href="/en/travel/">Travel</a></li><li><a href="/en/food/">Food</a></li><li><a href="/en/gallery/">Gallery</a></li><li><a href="/en/contact/">Contact</a></li></ul></nav>
+    <a class="lang-switch" href="/dev/adsense-ads-txt-guide/" hreflang="ko" lang="ko" title="한국어">KO</a>
+  </div>
+</header>
+<main id="content">
+<article class="post">
+  <header class="post-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">/</span> <a href="/en/dev/">Dev Notes</a> <span aria-hidden="true">/</span> <span aria-current="page">Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See</span></nav>
+    <p class="post-cat"><a href="/en/dev/">Dev Notes</a></p>
+    <h1>Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See</h1>
+    <p class="post-lead">How to set up ads.txt during AdSense approval, and what messages like &quot;Not found&quot; and &quot;Low value content&quot; mean and how to respond, from our own experience.</p>
+    <p class="post-meta"><time datetime="2026-12-16">2026.12.16</time> · VIVIDAD · 3 min read</p>
+  </header>
+  <figure class="post-cover"><img src="/images/blog/sky-006-sm.webp" srcset="/images/blog/sky-006-sm.webp 900w, /images/blog/sky-006.webp 2000w" sizes="(min-width: 1100px) 1040px, 100vw" width="2000" height="2000" alt="Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You&#x27;ll Often See" fetchpriority="high"></figure>
+  <div class="post-body">
+    <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#what-is-adstxt">What is ads.txt?</a></li><li><a href="#app-adstxt-if-you-use-app-ads-admob">app-ads.txt: if you use app ads (AdMob)</a></li><li><a href="#status-messages-youll-often-see">Status messages you&#x27;ll often see</a></li><li><a href="#what-to-include-in-your-privacy-policy">What to include in your privacy policy</a></li><li><a href="#wrapping-up">Wrapping up</a></li></ol></nav>
+    <p>To show Google AdSense ads on a website, you go through site ownership verification, ads.txt setup and a site review. The setup itself isn&#x27;t hard, but status messages don&#x27;t update right away and the reasons are often brief, so it is easy to get confused. Here is what we learned applying with several sites.</p>
+<h2 id="what-is-adstxt">What is ads.txt?</h2>
+<p>ads.txt (Authorized Digital Sellers) is a text file that publicly states &quot;only these companies may sell ad space on this site.&quot; Ad buyers check this file to confirm they are dealing with an authorized seller. If you use AdSense, your publisher ID must be in this file.</p>
+<h3 id="file-format">File format</h3>
+<p>The content is one line, made of four fields separated by commas.</p>
+<aside class="note">google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0</aside>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td>google.com</td><td>The ad system&#x27;s domain</td></tr><tr><td>pub-…</td><td>Your AdSense publisher ID</td></tr><tr><td>DIRECT</td><td>You have a direct contract</td></tr><tr><td>f08c47fec0942fa0</td><td>Google&#x27;s certification authority ID (the same for every AdSense user)</td></tr></tbody></table></div>
+<h3 id="where-to-put-it">Where to put it</h3>
+<p>The file must be at the root of the domain. Opening <code>https://your-domain/ads.txt</code> should show its content directly. It won&#x27;t be recognized in a subfolder. On a static site, just create an <code>ads.txt</code> file at the root of the repository.</p>
+<h3 id="clean-up-if-you-changed-accounts">Clean up if you changed accounts</h3>
+<p>If you used a different AdSense account before, a line with the old publisher ID may still be in the file. Remove lines for accounts you no longer use and keep only the current one. Remove old ad code left on your pages as well.</p>
+<h2 id="app-adstxt-if-you-use-app-ads-admob">app-ads.txt: if you use app ads (AdMob)</h2>
+<p>For AdMob ads in a mobile app, you use app-ads.txt. The format is the same as ads.txt, and with the same publisher ID the content is the same too. The difference is location: it must be at the root of the <strong>developer website</strong> registered in the app store for AdMob to find it. So make sure the developer website in your store listing matches the domain where app-ads.txt lives.</p>
+<h2 id="status-messages-youll-often-see">Status messages you&#x27;ll often see</h2>
+<h3 id="adstxt-not-found">ads.txt &quot;Not found&quot;</h3>
+<p>You often see &quot;Not found&quot; even after uploading the file. Usually it is because AdSense hasn&#x27;t checked the file again yet. The check cycle is long and can take several days. Check the following first, and if nothing is wrong, wait.</p>
+<ul><li>Does <code>https://your-domain/ads.txt</code> open directly in a browser?</li><li>Do the <code>www</code> address and the <code>http://</code> address lead to the same file?</li><li>Is the file served as plain text (text/plain)?</li></ul>
+<h3 id="low-value-content-or-screens-without-pub">&quot;Low value content&quot; or &quot;Screens without publisher content&quot;</h3>
+<p>These are the most common reasons for failing the site review. They are not a technical setup problem but a matter of the amount and quality of content. Our own company homepage was a one-page site with only a photo gallery and a short company introduction at first, and it failed the review for this reason.</p>
+<p>If you get this message, review the site before applying again.</p>
+<ol><li><strong>Is there enough to read?</strong> You need several pages with writing of your own, not pages with only photos or links.</li><li><strong>Is the site structure clear?</strong> Visitors should easily reach the main pages from the menu.</li><li><strong>Are the basic pages there?</strong> A company or operator introduction, contact information and a privacy policy.</li><li><strong>No ad code on empty screens</strong>: Don&#x27;t put ad code on redirect pages, 404 pages or &quot;coming soon&quot; pages.</li></ol>
+<p>Prompted by this review, vividad.net separated its about, services, contact and privacy pages, and was rebuilt as a blog-style site with insights, dev notes, travel and food. The post you are reading is part of the result.</p>
+<h2 id="what-to-include-in-your-privacy-policy">What to include in your privacy policy</h2>
+<p>Sites using AdSense must disclose the use of third-party advertising cookies in their privacy policy. State that third-party vendors, including Google, use cookies to serve ads based on visit history, and how users can opt out of personalized ads (with a link to the ad settings page).</p>
+<h2 id="wrapping-up">Wrapping up</h2>
+<p>ads.txt is a simple job that is done once the format and location are right, and most status messages update if you wait. The part that really takes time is the site review. In the end, the surest preparation is content worth reading and a clear site structure.</p>
+<p>When VIVIDAD builds websites and apps, we also take care of ad integrations such as AdSense and AdMob and policy compliance. Send any questions through the <a href="/en/contact/">contact page</a>.</p>
+    <ul class="tags"><li>#AdSense</li><li>#ads.txt</li><li>#app-ads.txt</li><li>#AdMob</li><li>#website monetization</li></ul>
+    <aside class="author">
+      <img src="/images/vividad_CI_r.png" alt="" width="360" height="254">
+      <div><p><strong>VIVIDAD</strong></p><p>A Korean company in digital performance marketing, ad tech, and web and app development. The words and photographs are by VIVIDAD.</p><p><a href="/en/about/">About</a> · <a href="/en/contact/">Contact</a></p></div>
+    </aside>
+  </div>
+</article>
+<section class="section related"><div class="inner"><h2 class="section-title">Read next</h2><div class="cards"><article class="card">
+  <a href="/en/dev/geo-generative-engine-optimization/">
+    <div class="card-img"><img src="/images/blog/city-002-sm.webp" srcset="/images/blog/city-002-sm.webp 900w, /images/blog/city-002.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="1500" alt="GEO (Generative Engine Optimization): Making a Site AI Answers Cite" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Dev Notes</p>
+      <h3>GEO (Generative Engine Optimization): Making a Site AI Answers Cite</h3>
+      <p class="card-desc">Search where AI writes the answer, such as ChatGPT, Perplexity and Google&#x27;s AI Overviews, keeps growing. The basics of GEO, helping AI understand and cite your site accurately.</p>
+      <p class="card-date"><time datetime="2026-12-14">2026.12.14</time></p>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/en/dev/content-seo-basics/">
+    <div class="card-img"><img src="/images/blog/sky-001-sm.webp" srcset="/images/blog/sky-001-sm.webp 900w, /images/blog/sky-001.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="1500" alt="SEO Basics for Content Sites: What Makes a Page Search Engines Like" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Dev Notes</p>
+      <h3>SEO Basics for Content Sites: What Makes a Page Search Engines Like</h3>
+      <p class="card-desc">Titles and URL structure, internal links, image optimization, page speed and author information. The on-page SEO we applied while turning our company site into a content site.</p>
+      <p class="card-date"><time datetime="2026-12-12">2026.12.12</time></p>
+    </div>
+  </a>
+</article><article class="card">
+  <a href="/en/dev/building-ad-safari/">
+    <div class="card-img"><img src="/images/blog/mountain-007-sm.webp" srcset="/images/blog/mountain-007-sm.webp 900w, /images/blog/mountain-007.webp 2000w" sizes="(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw" width="2000" height="1500" alt="Building AD Safari: How to Make a Photo Gallery Site Light and Fast" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <p class="card-cat">Dev Notes</p>
+      <h3>Building AD Safari: How to Make a Photo Gallery Site Light and Fast</h3>
+      <p class="card-desc">The principles VIVIDAD set while building AD Safari, its photo and video gallery. Room structure, WebP conversion, removing location data, compressing short films and serverless deployment.</p>
+      <p class="card-date"><time datetime="2026-12-10">2026.12.10</time></p>
+    </div>
+  </a>
+</article></div></div></section>
+<div class="inner footer-ad"><aside class="coupang" aria-label="Advertisement">
+<p class="ad-label">AD</p>
+<div class="coupang-frame" data-src="https://ads-partners.coupang.com/widgets.html?id=581548&template=carousel&trackingCode=AF2928715&subId=ADSafariDSP"></div>
+<p class="ad-note">This area is part of the Coupang Partners program, and we may earn a commission from it.</p>
+</aside></div>
+<script>
+(function(){
+  var boxes=document.querySelectorAll('.coupang-frame');
+  function size(w){ return w>=720 ? [w,160] : (w>=480 ? [w,220] : [w,300]); }
+  function render(box){
+    var w=Math.min(Math.floor(box.clientWidth),1000); if(w<200) return;
+    var s=size(w); if(box.dataset.w==s[0]+'x'+s[1]) return;
+    box.dataset.w=s[0]+'x'+s[1];
+    box.innerHTML='<iframe src="'+box.dataset.src+'&width='+s[0]+'&height='+s[1]+'&tsource=" width="'+s[0]+'" height="'+s[1]+'" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품"></iframe>';
+  }
+  var t; function all(){ boxes.forEach(render); }
+  all(); window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(all,300); });
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-name">VIVIDAD Co., Ltd.</p>
+        <p class="footer-tag">OUR EXPERIENCE YOUR SUCCESS</p>
+        <ul class="footer-office"><li><strong>Jeju HQ</strong> 2F, 82, Gwideok-ro, Hallim-eup, Jeju-si, Jeju-do, Republic of Korea</li><li><strong>Seoul Office</strong> 2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea</li></ul>
+      </div>
+      <nav class="footer-nav" aria-label="Footer menu"><ul><li><a href="/en/about/">About</a></li><li><a href="/en/services/">Services</a></li><li><a href="/en/insights/">Insights</a></li><li><a href="/en/dev/">Dev Notes</a></li><li><a href="/en/travel/">Travel</a></li><li><a href="/en/food/">Food</a></li><li><a href="/en/gallery/">Gallery</a></li><li><a href="/en/contact/">Contact</a></li><li><a href="/en/privacy/">Privacy</a></li><li><a href="/" lang="ko">한국어</a></li></ul></nav>
+    </div>
+    <p class="photo-copyright">All photographs on this site are original works by VIVIDAD. Unauthorized reproduction or use is prohibited.</p>
+    <div class="footer-meta">
+      <p>&copy; 2026 by VIVIDAD Co., Ltd. All rights reserved.</p>
+      <details class="family-site">
+        <summary>Family Site</summary>
+        <ul>
+          <li><a href="https://vividad.net/">VIVIDAD</a></li>
+          <li><a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
