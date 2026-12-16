@@ -9,7 +9,7 @@ Generates:
   /404.html, /sitemap.xml, /llms.txt, /feed.xml
   images/og/<name>.jpg            1200x630 link-preview images
 
-Not generated (hand-edited): /gallery/ (the old photo gallery), /ko/, robots.txt, ads.txt.
+Not generated (hand-edited): /ko/, robots.txt, ads.txt.
 
 Usage:
   python tools/build.py
@@ -44,7 +44,7 @@ COMPANY_KO = "비비다드"
 GTM_ID = "GTM-WR3G9X2Z"
 ADSENSE = "ca-pub-6427444964110240"
 FORM_ACTION = "https://formspree.io/f/mvkgrpbe"
-VERSION = "20261216-1"  # bump when assets/css/site.css changes
+VERSION = "20261216-2"  # bump when assets/css/site.css changes
 YEAR = 2026
 OFFICES = [
     ("서울 오피스", "서울특별시 구로구 디지털로31길 12, 2층", "2F-37, 12, Digital-ro 31-gil, Guro-gu, Seoul, Republic of Korea"),
@@ -496,14 +496,14 @@ def build_home(posts):
     write("/", html_s + footer())
 
 
-def simple_page(path, title, desc, h1, lead, body, ld_extra=None, active=None, og="/images/og-image.jpg", ads=True):
+def simple_page(path, title, desc, h1, lead, body, ld_extra=None, active=None, og="/images/og-image.jpg", ads=True, wide=False):
     crumbs = [("홈", "/"), (h1, path)]
     ld = [{"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title, "description": desc,
            "inLanguage": "ko-KR", "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": ORG_ID}},
           breadcrumb_ld(crumbs), ORG] + (ld_extra or [])
     html_s = head(title, desc, path, og, jsonld=ld, ads=ads) + header(active or path)
     html_s += f"""<section class="page-head"><div class="inner">{breadcrumb_html(crumbs)}<h1>{h1}</h1><p>{lead}</p></div></section>
-<div class="page-body">
+<div class="page-body{' wide' if wide else ''}">
 {body}
 </div>
 """
@@ -737,6 +737,141 @@ def build_family():
                 "패밀리 사이트", "VIVIDAD가 직접 만들고 운영하는 서비스를 소개합니다.", body, ld, active="")
 
 
+# Original gallery selection (images/fulls + images/thumbs, kept as they are)
+SELECTION = [
+    ("01", "억새", "제주 산굼부리"),
+    ("02", "'HELLO JEJU' 포토존", "제주국제공항"),
+    ("03", "전통 건축의 처마와 단청", "제주 관덕정"),
+    ("04", "신풍루", "수원 화성행궁"),
+    ("05", "복사꽃", "제주 남원읍"),
+    ("06", "노을", "제주 신창 풍차해안"),
+    ("07", "어진박물관", "전주 경기전"),
+    ("08", "곽지해수욕장", "제주 곽지해수욕장"),
+    ("09", "반가사유상", "국립중앙박물관 사유의 방"),
+    ("10", "황남대총 북분 금관", "국립중앙박물관 신라실"),
+    ("11", "부산역", "부산역 광장"),
+    ("12", "광안대교", "부산 광안리해수욕장"),
+]
+GALLERY_ROOMS = [
+    ("sea", "바다", ("sea",)),
+    ("mountain", "산", ("mountain",)),
+    ("forest-sky", "숲과 하늘", ("nature", "sky")),
+    ("heritage", "유산과 도시", ("heritage", "city")),
+    ("table", "식탁", ("food", "cafe-drink")),
+]
+COUPANG = ("https://ads-partners.coupang.com/widgets.html?id=581548&template=carousel"
+           "&trackingCode=AF2928715&subId=ADSafariDSP")
+
+
+def coupang_block():
+    # The widget renders at whatever width/height is in its URL, so the script sizes it to the column.
+    return f"""<aside class="coupang" aria-label="광고">
+<p class="ad-label">광고</p>
+<div class="coupang-frame" data-src="{COUPANG}"></div>
+<p class="ad-note">이 영역은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</aside>"""
+
+
+COUPANG_JS = """<script>
+(function(){
+  var boxes=document.querySelectorAll('.coupang-frame');
+  function size(w){ return w>=720 ? [w,160] : (w>=480 ? [w,220] : [w,300]); }
+  function render(box){
+    var w=Math.min(Math.floor(box.clientWidth),1000); if(w<200) return;
+    var s=size(w); if(box.dataset.w==s[0]+'x'+s[1]) return;
+    box.dataset.w=s[0]+'x'+s[1];
+    box.innerHTML='<iframe src="'+box.dataset.src+'&width='+s[0]+'&height='+s[1]+'&tsource=" width="'+s[0]+'" height="'+s[1]+'" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품"></iframe>';
+  }
+  var t; function all(){ boxes.forEach(render); }
+  all(); window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(all,300); });
+})();
+</script>"""
+
+LIGHTBOX_JS = """<dialog class="lightbox" aria-label="사진 크게 보기">
+<button class="lb-close" type="button" aria-label="닫기">×</button>
+<button class="lb-prev" type="button" aria-label="이전 사진">‹</button>
+<figure><img alt=""><figcaption></figcaption></figure>
+<button class="lb-next" type="button" aria-label="다음 사진">›</button>
+</dialog>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('a.lb')), d=document.querySelector('.lightbox');
+  if(!d||!d.showModal) return;
+  var img=d.querySelector('img'), cap=d.querySelector('figcaption'), cur=0, x0=null;
+  function show(i){ cur=(i+links.length)%links.length; var a=links[cur];
+    img.src=a.getAttribute('href'); img.alt=a.querySelector('img').alt; cap.textContent=a.dataset.caption||''; }
+  links.forEach(function(a,i){ a.addEventListener('click',function(e){ e.preventDefault(); show(i); d.showModal(); }); });
+  d.querySelector('.lb-close').onclick=function(){ d.close(); };
+  d.querySelector('.lb-prev').onclick=function(){ show(cur-1); };
+  d.querySelector('.lb-next').onclick=function(){ show(cur+1); };
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  d.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); });
+  d.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+  d.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) show(cur+(dx<0?1:-1)); x0=null; });
+  d.addEventListener('close',function(){ img.removeAttribute('src'); });
+})();
+</script>"""
+
+
+def gallery_photos(posts):
+    """Photos used in posts, with their caption and the post they belong to (first use wins)."""
+    seen, out = set(), []
+    for p in sorted(posts, key=lambda p: p["date"], reverse=True):
+        body = (CONTENT / f"{p['slug']}.md").read_text(encoding="utf-8")
+        for alt, pid, cap in re.findall(r'^!\[(.*?)\]\(([\w-]+)(?:\s+"(.*)")?\)\s*$', body, re.M):
+            if pid in seen:
+                continue
+            seen.add(pid)
+            out.append((pid, cap or alt, alt, p))
+    return out
+
+
+def build_gallery(posts):
+    sel = "".join(
+        f'<a class="g-item lb" href="/images/fulls/{n}.jpg" data-caption="{esc(t)} · {esc(pl)}">'
+        f'<img src="/images/thumbs/{n}.jpg" srcset="/images/thumbs/{n}.jpg 360w, /images/fulls/{n}.jpg 1200w" '
+        f'sizes="(min-width: 960px) 270px, (min-width: 600px) 30vw, 50vw" width="360" height="225" '
+        f'alt="{esc(t)}, {esc(pl)} - VIVIDAD 사진" loading="lazy" decoding="async">'
+        f'<span class="g-cap"><strong>{esc(t)}</strong>{esc(pl)}</span></a>'
+        for n, t, pl in SELECTION)
+    photos = gallery_photos(posts)
+    rooms, chips = [], []
+    for key, name, prefixes in GALLERY_ROOMS:
+        items = [x for x in photos if x[0].split("-")[0] in prefixes]
+        if not items:
+            continue
+        chips.append(f'<a href="#{key}">{name}</a>')
+        tiles = "".join(
+            f'<figure class="m-item"><a class="lb" href="/images/blog/{pid}.webp" data-caption="{esc(cap)}">'
+            f'{img_tag(pid, alt, "(min-width: 960px) 360px, (min-width: 600px) 45vw, 100vw")}</a>'
+            f'<figcaption>{esc(cap)}<a href="{p["url"]}">{esc(p["title"].split(":")[0])} →</a></figcaption></figure>'
+            for pid, cap, alt, p in items)
+        rooms.append(f'<section class="block g-room" id="{key}"><h2>{name}</h2><div class="masonry">{tiles}</div></section>')
+    images = [{"@type": "ImageObject", "contentUrl": f"{SITE}/images/fulls/{n}.jpg",
+               "thumbnailUrl": f"{SITE}/images/thumbs/{n}.jpg", "name": t,
+               "contentLocation": {"@type": "Place", "name": pl}, "creator": {"@id": ORG_ID},
+               "copyrightNotice": f"© {COMPANY} All rights reserved."} for n, t, pl in SELECTION]
+    ld = [{"@type": "ImageGallery", "@id": f"{SITE}/gallery/#gallery", "name": "VIVIDAD 갤러리",
+           "description": "VIVIDAD가 제주와 한국 각지에서 직접 촬영한 사진", "creator": {"@id": ORG_ID},
+           "associatedMedia": images}]
+    body = f"""<section class="block">
+<div class="section-row"><div><h2>셀렉션</h2><p class="section-desc">VIVIDAD가 고른 열두 장의 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p></div></div>
+<div class="g-grid">{sel}</div>
+</section>
+{coupang_block()}
+<nav class="g-chips" aria-label="갤러리 주제">{"".join(chips)}</nav>
+{"".join(rooms)}
+<section class="block g-more">
+<p>더 많은 사진과 짧은 영상은 VIVIDAD가 운영하는 온라인 갤러리 <a href="https://ad-safari.co.kr/" target="_blank" rel="noopener">AD Safari</a>에서 볼 수 있습니다.</p>
+</section>
+{LIGHTBOX_JS}
+{COUPANG_JS}"""
+    simple_page("/gallery/", f"갤러리 | {SITE_NAME}",
+                "VIVIDAD가 제주와 서울, 부산 등 한국 각지에서 직접 촬영한 바다, 산, 숲과 하늘, 유산, 식탁 사진을 모았습니다.",
+                "갤러리", "VIVIDAD가 제주와 한국 각지에서 직접 촬영한 사진을 주제별로 모았습니다. 사진 아래의 링크를 누르면 사진이 실린 글로 이동합니다.",
+                body, ld_extra=ld, wide=True)
+
+
 def build_404():
     html_s = head("페이지를 찾을 수 없습니다 | VIVIDAD 비비다드", "요청하신 페이지를 찾을 수 없습니다.", "/404.html",
                   robots="noindex, follow", ads=False) + header()
@@ -864,6 +999,7 @@ def main():
     build_contact()
     build_privacy()
     build_family()
+    build_gallery(posts)
     build_404()
     build_sitemap(posts, today)
     build_feed(posts)
