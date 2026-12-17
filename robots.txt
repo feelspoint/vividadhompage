@@ -1,4 +1,5 @@
 # robots.txt for https://vividad.net/
+#DaumWebMasterTool:ec8b2bccd422d938127646b086e24498fdfc54a2a0cbc2624c35f94845ee839e:NL+/hHI9BCi+CkEzk7qTug==
 User-agent: *
 Allow: /
 
