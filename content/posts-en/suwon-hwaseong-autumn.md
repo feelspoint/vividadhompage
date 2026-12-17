@@ -1,6 +1,7 @@
 ---
 title: Walking the Walls of Suwon Hwaseong in Autumn, a Design from 200 Years Ago
-description: Photographs from an autumn walk along the walls of Suwon Hwaseong Fortress, with its history, gates and structures, and tips for walking it.
+description: An autumn walk along the walls of Suwon Hwaseong Fortress: its history, gates and structures, and tips for walking it.
+seo_title: Walking the Suwon Hwaseong Fortress Walls in Autumn
 tags: Suwon Hwaseong, fortress walk, World Heritage, autumn travel, Korea travel
 ---
 In late autumn, maple leaves and silver grass color the walls of Suwon Hwaseong Fortress together. The path along the walls runs through the middle of the city, yet the whole way you walk with open sky and old stone walls beside you. In this post we collect scenes from an autumn walk along the fortress walls.

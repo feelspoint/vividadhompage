@@ -1,6 +1,7 @@
 ---
 title: Building AD Safari: How to Make a Photo Gallery Site Light and Fast
-description: The principles VIVIDAD set while building AD Safari, its photo and video gallery. Room structure, WebP conversion, removing location data, compressing short films and serverless deployment.
+description: How we built AD Safari, our photo and video gallery: room structure, WebP images, removing location data, short films and serverless deployment.
+seo_title: Building AD Safari: A Light, Fast Photo Gallery
 tags: AD Safari, photo gallery, WebP, image optimization, web development
 ---
 [AD Safari](https://ad-safari.co.kr/) is an online photo and video gallery that VIVIDAD builds and runs itself. Under the title "Light & Distance," it shows photographs and short films taken in Jeju and across Korea from 2016 to 2026, divided into seven rooms. This post covers the principles we set to make a photo-centered site light and fast.

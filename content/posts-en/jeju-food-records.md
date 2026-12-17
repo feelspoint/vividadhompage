@@ -1,6 +1,7 @@
 ---
 title: What We Ate in Jeju, from the Taste of the Sea to Green Tea Desserts
-description: Raw fish and seafood, grilled mackerel and braised fish, buckwheat noodles, dumpling soup, gimbap, patbingsu and green tea desserts. The food VIVIDAD ate in Jeju, in photographs.
+description: Raw fish, grilled mackerel, buckwheat noodles, dumpling soup, gimbap, patbingsu and green tea desserts we ate in Jeju, in photographs.
+seo_title: What We Ate in Jeju: Seafood to Green Tea Desserts
 tags: Jeju food, Jeju restaurants, seafood, grilled mackerel, green tea dessert, food notes
 ---
 It is no exaggeration to say that half of a Jeju trip is the pleasure of eating. As an island surrounded by the sea it is rich in seafood, and there are many dishes made with buckwheat, green tea and tangerines grown on the island. This post collects the food VIVIDAD ate in Jeju.

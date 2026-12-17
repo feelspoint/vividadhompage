@@ -1,6 +1,7 @@
 ---
 title: GEO (Generative Engine Optimization): Making a Site AI Answers Cite
-description: Search where AI writes the answer, such as ChatGPT, Perplexity and Google's AI Overviews, keeps growing. The basics of GEO, helping AI understand and cite your site accurately.
+description: The basics of GEO: help AI search such as ChatGPT, Perplexity and Google AI Overviews understand and cite your site accurately.
+seo_title: GEO: How to Get Your Site Cited in AI Answers
 tags: GEO, AI search, generative engine optimization, llms.txt, structured data, SEO
 ---
 Search used to return a list of links, and people clicked through to find the answer. Now, more and more often, AI such as ChatGPT, Perplexity and Google's AI Overviews reads several pages and shows a summarized answer. The sites cited as sources next to that answer are the new "search visibility."

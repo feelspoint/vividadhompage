@@ -1,6 +1,7 @@
 ---
 title: Jeju's Forests and Skies, a Walk Through Green and Sunset in Photographs
-description: Cedar forest trails and gotjawal, waterfalls and green tea fields, canola flowers, lenticular clouds, rainbows and sunsets. Photographs of Jeju's forests and skies by VIVIDAD.
+description: Cedar forests, gotjawal, waterfalls, green tea fields, canola flowers, lenticular clouds, rainbows and sunsets in Jeju, photographed by VIVIDAD.
+seo_title: Jeju's Forests and Skies in Photographs
 tags: Jeju forest, gotjawal, cedar forest, Jeju sky, Jeju travel
 ---
 Jeju is known as an island of the sea, but step a little inland and a completely different landscape opens up. Cedars grown so straight they almost hide the sky, forests rooted on lava, fields that change color with the seasons, and above them a sky that keeps changing shape. This post is VIVIDAD's record of Jeju's forests and skies.

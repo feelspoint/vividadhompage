@@ -1,6 +1,7 @@
 ---
 title: Time with the Pensive Bodhisattvas in the National Museum of Korea's Room of Quiet Contemplation
-description: The Room of Quiet Contemplation, built for just two pensive bodhisattva statues, plus a Silla gold crown and a horse-rider vessel. A slow day at the National Museum of Korea in photographs.
+description: The Room of Quiet Contemplation, built for two pensive bodhisattvas, plus a Silla gold crown: a slow day at the National Museum of Korea.
+seo_title: The Pensive Bodhisattvas at the National Museum of Korea
 tags: National Museum of Korea, pensive bodhisattva, Room of Quiet Contemplation, museum travel, Seoul travel
 ---
 We usually remember museums as places where we see many things quickly. But the National Museum of Korea has a gallery made for just two objects: the Room of Quiet Contemplation, which shows two statues of the pensive bodhisattva. In this post we record the time spent in that room and the other objects we saw the same day.

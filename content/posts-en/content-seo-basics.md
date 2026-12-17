@@ -1,6 +1,7 @@
 ---
 title: SEO Basics for Content Sites: What Makes a Page Search Engines Like
-description: Titles and URL structure, internal links, image optimization, page speed and author information. The on-page SEO we applied while turning our company site into a content site.
+description: The on-page SEO we applied to our content site: titles, URL structure, internal links, image optimization, page speed and author information.
+seo_title: SEO Basics for Content Sites
 tags: SEO, search optimization, on-page SEO, Core Web Vitals, internal links
 ---
 Search engine optimization (SEO) is easy to think of as a technique for stuffing in keywords. But today's search engines look less at keyword counts and more at whether the page actually helps the person who searched. So good SEO overlaps mostly with making good pages.

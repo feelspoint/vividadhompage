@@ -21,7 +21,8 @@ Body: Markdown subset — ## / ### headings, paragraphs, - and 1. lists, > notes
   **bold**, `code`, [text](url), tables (| a | b |), and photo lines:
   ![alt text](photo-id "caption")
 English: content/posts-en/<same file name>.md holds the English version of a post
-  (front matter: title, description, tags; date, category and cover come from the Korean file).
+  (front matter: title, optional seo_title for a shorter <title>, description, tags;
+  date, category and cover come from the Korean file).
   It builds to /en/<category>/<slug>/. The build prints which posts still lack an English version.
 Requires Pillow (pip install pillow).
 """
@@ -247,7 +248,7 @@ def read_post_en(ko):
         meta["updated"] = ko["updated"]
     for ln in m.group(1).split("\n"):
         k, _, v = ln.partition(":")
-        if k.strip() in ("title", "description", "tags"):
+        if k.strip() in ("title", "seo_title", "description", "tags"):
             meta[k.strip()] = v.strip()
     meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
     meta["body_md"] = m.group(2)
@@ -473,7 +474,7 @@ def build_post(p, posts):
     tags = "".join(f"<li>#{esc(t)}</li>" for t in p["tags"])
     minutes = max(1, round(p["chars"] / (1100 if en else 500)))
     rel = "".join(card(q) for q in related)
-    html_s = head(f"{p['title']} | {cat_name} | VIVIDAD", p["description"], p["url"], og, "article", ld,
+    html_s = head(f"{p.get('seo_title') or p['title']} | VIVIDAD", p["description"], p["url"], og, "article", ld,
                   extra=f'<meta property="article:published_time" content="{p["date"]}">\n', lang="en" if en else "ko")
     html_s += header(f"{pre}/{p['category']}/", "en" if en else "ko", p["url"])
     if en:
@@ -1113,7 +1114,7 @@ def build_en(posts):
 <div class="offices">{offices_html_en()}</div>
 </section>"""
     simple_page("/en/about/", "About | VIVIDAD",
-                "VIVIDAD is a Korean digital company in performance marketing, ad tech, and web and app development. Company overview, way of working, and our Jeju headquarters and Seoul office.",
+                "VIVIDAD is a Korean company in performance marketing, ad tech, and web and app development. Our overview, way of working, and offices in Jeju and Seoul.",
                 "About VIVIDAD", "A company that creates results with digital performance marketing and technology.", body, lang="en")
 
     # Services
@@ -1172,7 +1173,7 @@ def build_en(posts):
 </section>"""
     faq_ld = {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SERVICE_FAQ_EN]}
-    simple_page("/en/services/", "Services | Performance Marketing, Ad Tech, Web & App Development | VIVIDAD",
+    simple_page("/en/services/", "Services: Marketing, Ad Tech, Web & App | VIVIDAD",
                 "VIVIDAD services: campaign management, mobile app user acquisition, search and display ads, ad tech, and website and mobile app development in Korea.",
                 "Services", "One team that handles both marketing and technology, from goal setting to operation.", body, [faq_ld], lang="en")
 

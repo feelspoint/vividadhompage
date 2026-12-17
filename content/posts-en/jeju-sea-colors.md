@@ -1,6 +1,7 @@
 ---
 title: The Colors of Jeju's Sea, a Record of How It Changes by Season and Hour
-description: Shallow emerald water, black basalt shores, and squid drying by the harbor. Photographs of the sea that VIVIDAD took in Jeju, with tips for enjoying it.
+description: Emerald shallows, black basalt shores and squid drying at Ojo Harbor: photographs of Jeju's sea by VIVIDAD, with tips for enjoying it.
+seo_title: The Colors of Jeju's Sea, in Photographs
 tags: Jeju sea, Jeju travel, Jeju photography, basalt coast, Korea travel
 ---
 In Jeju, the sea is never far away. Drive the coastal road that circles the island and every few minutes you meet a sea of a different color. Even the same stretch of water looks completely different depending on the season, the weather and the time of day. This post collects the photographs of the sea that VIVIDAD took in Jeju.

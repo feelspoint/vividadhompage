@@ -1,6 +1,7 @@
 ---
 title: Managing GA4 and Clarity with One Google Tag Manager Container
-description: How we moved Google Analytics and Microsoft Clarity code from our pages into Google Tag Manager. The order, the setup, and how to avoid double counting.
+description: How we moved GA4 and Microsoft Clarity into Google Tag Manager: the order of the move, the setup, and how to avoid double counting.
+seo_title: Managing GA4 and Clarity with Google Tag Manager
 tags: GTM, Google Tag Manager, GA4, Clarity, web analytics
 ---
 As you run a website, analytics tools and ad tags keep piling up. If you put Google Analytics 4 (GA4) for visitor statistics, Microsoft Clarity for click and scroll behavior, and ad conversion tags all directly into the page code, management gets harder and harder.

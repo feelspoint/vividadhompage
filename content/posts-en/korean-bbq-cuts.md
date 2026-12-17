@@ -1,6 +1,7 @@
 ---
 title: Korean BBQ Day: How to Grill Samgyeopsal, Moksal, and Beef by Cut
-description: Samgyeopsal and ogyeopsal, moksal, hangjeongsal and beef. Photographs of Korean barbecue we grilled ourselves, with the characteristics of each cut, grilling tips and side dishes.
+description: Samgyeopsal, moksal, hangjeongsal and beef: what makes each Korean BBQ cut different, how to grill it, and what to eat with it.
+seo_title: Korean BBQ: How to Grill Each Cut
 tags: samgyeopsal, moksal, Korean BBQ, beef, barbecue restaurant, food notes
 ---
 In Korea, "let's go eat meat" usually means sitting around a grill and cooking the meat yourself. The sizzle of the meat, mushrooms and green onions grilling beside it, lettuce wraps and sauces: Korean barbecue is a meal and also a way of spending time together. This post is VIVIDAD's record from barbecue restaurants.

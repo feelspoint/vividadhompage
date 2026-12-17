@@ -1,6 +1,7 @@
 ---
 title: Summer Noodle Notes: Kongguksu, Naengmyeon, Bibim-guksu, and Kalguksu
-description: From nutty kongguksu to icy naengmyeon, sweet and spicy bibim-guksu and warm kalguksu. Korean noodles we ate along the way, with what makes each one different and how to enjoy them.
+description: Kongguksu, naengmyeon, bibim-guksu, buckwheat noodles and kalguksu: what makes each Korean noodle dish different and how to enjoy it.
+seo_title: Korean Summer Noodles: Kongguksu to Kalguksu
 tags: kongguksu, naengmyeon, bibim-guksu, kalguksu, Korean noodles, food notes
 ---
 For Koreans, noodles mark the seasons. When the weather turns hot we think of kongguksu and naengmyeon, and when the cold wind blows we think of a warm bowl of kalguksu. This post collects the noodles VIVIDAD ate in different places, sorted by type.

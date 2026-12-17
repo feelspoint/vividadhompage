@@ -1,6 +1,7 @@
 ---
 title: Ad Creative A/B Testing: How to Get Results You Can Trust
-description: Write a hypothesis, change one thing at a time, get enough sample and time, and record the results. The basic principles of testing ad creatives properly.
+description: How to test ad creatives properly: write a hypothesis, change one thing, get enough data, set the metric in advance and record results.
+seo_title: Ad Creative A/B Testing You Can Trust
 tags: A/B testing, ad creative, creative, performance marketing, optimization
 ---
 With the same media, budget and audience, results can change a lot when the ad creative changes. That is why, in performance marketing, continuously testing creatives and replacing them with better ones is at the center of operations.

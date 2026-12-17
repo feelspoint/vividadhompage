@@ -1,6 +1,7 @@
 ---
 title: From Google and Naver Registration to AI Search: A Checklist for a New Site
-description: Registering with Search Console and Naver Search Advisor, submitting sitemaps, structured data, reading the redirect reports, and llms.txt. How we got a new site visible in search.
+description: Search Console and Naver Search Advisor registration, sitemaps, structured data, indexing reports and llms.txt for a new site.
+seo_title: New Site Checklist: Google, Naver and AI Search
 tags: SEO, GEO, Search Console, Naver Search Advisor, sitemap, llms.txt
 ---
 Building a site doesn't mean it shows up in search right away. Search engines have to know the site exists, crawl its pages and understand their content before it appears in results. Recently, AI search such as ChatGPT and Perplexity also reads sites and cites them in answers more and more often.

@@ -1,6 +1,7 @@
 ---
 title: Setting Up AdSense ads.txt and app-ads.txt, and the Status Messages You'll Often See
-description: How to set up ads.txt during AdSense approval, and what messages like "Not found" and "Low value content" mean and how to respond, from our own experience.
+description: How to set up ads.txt and app-ads.txt for AdSense and AdMob, and what "Not found" and "Low value content" mean, from our own experience.
+seo_title: AdSense ads.txt and app-ads.txt Setup Guide
 tags: AdSense, ads.txt, app-ads.txt, AdMob, website monetization
 ---
 To show Google AdSense ads on a website, you go through site ownership verification, ads.txt setup and a site review. The setup itself isn't hard, but status messages don't update right away and the reasons are often brief, so it is easy to get confused. Here is what we learned applying with several sites.

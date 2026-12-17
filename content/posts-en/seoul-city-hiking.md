@@ -1,6 +1,7 @@
 ---
 title: Hiking in Seoul: Yeonjudae on Gwanaksan and the Fortress Wall on Inwangsan
-description: Two rocky mountains in Seoul you can reach by subway. Gwanaksan's Yeonjudae hermitage on a cliff, and the Inwangsan trail that climbs along the Seoul City Wall, in photographs.
+description: Two rocky mountains in Seoul you can reach by subway: Yeonjudae on Gwanaksan and the Seoul City Wall trail on Inwangsan, in photographs.
+seo_title: Hiking in Seoul: Gwanaksan and Inwangsan
 tags: Seoul hiking, Gwanaksan, Yeonjudae, Inwangsan, Seoul City Wall, Korea travel
 ---
 Seoul is a city surrounded by mountains. Look up between the buildings and you can see a ridge from almost anywhere, and a short walk from a subway station takes you to a trailhead. Without going far, you can climb a rocky ridge in half a day and look down over the whole city. That is the charm of hiking in Seoul.

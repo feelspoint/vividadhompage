@@ -1,6 +1,7 @@
 ---
 title: App Marketing Metrics: Why You Need to Read CPI, ROAS, and Retention Together
-description: What CPI, CPA, ROAS, LTV and retention mean, how to calculate them, and how to read them together when running app ad campaigns.
+description: What CPI, CPA, ROAS, LTV and retention mean, how to calculate them, and why you should read them together in app campaigns.
+seo_title: App Marketing Metrics: CPI, ROAS and Retention
 tags: app marketing, UA, CPI, ROAS, retention, performance marketing
 ---
 When you run app user acquisition (UA) campaigns, numbers pile up in your reports. Impressions, clicks, installs, sign-ups, purchases and revenue each have their own metrics, and each media platform names them a little differently. The more numbers there are, the easier it is to lose sight of what to base decisions on.

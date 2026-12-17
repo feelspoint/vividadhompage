@@ -1,6 +1,6 @@
 ---
 title: How to Choose Ad Media: Selection Criteria by Goal
-description: Search ads, banner and display, video, social, app install campaigns and out-of-home. How to choose media that fit your advertising goal and your customer's stage.
+description: Search, display, video, social, app install campaigns and out-of-home: how to choose ad media that fit your goal and your customer's stage.
 tags: ad media, media planning, search ads, display ads, performance marketing
 ---
 "Which media should we advertise on?" is the question we hear most in marketing consultations. There is no single right answer, because with the same budget, the right media depend on the brand's situation, which stage the customer is in, and what result you want from the ads.
