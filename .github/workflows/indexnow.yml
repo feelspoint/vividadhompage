@@ -1,0 +1,21 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:  # "Run workflow" button: send every URL in sitemap.xml
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Submit changed pages
+        if: github.event_name == 'push'
+        run: python3 tools/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"
+      - name: Submit all pages
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 tools/indexnow.py --all
