@@ -30,11 +30,11 @@ Leave the room and go to the Silla gallery, and you can see the gold crown excav
 
 In front of the crown you end up lingering over the fine detail. The craft of cutting thin sheets of gold, piercing holes and hanging each piece by hand is astonishing even today.
 
-## A vessel in the shape of a horse rider
+## Pottery Vessel in the Shape of a Horse and Rider
 
-Among objects from the same period is a pottery vessel shaped like a person riding a horse. The horse's trappings and the rider's clothes are carefully shown, giving a sense of how people of the time decorated and rode their horses.
+Among objects from the same period is the Pottery Vessel in the Shape of a Horse and Rider, modeled on a person riding a horse. It is a funerary object, made to be buried in a tomb. The horse's trappings and the rider's clothes are carefully shown, giving a sense of how people of the time decorated and rode their horses.
 
-![A vessel shaped like a horse rider](heritage-011 "A pottery vessel shaped like a person on horseback")
+![Pottery Vessel in the Shape of a Horse and Rider](heritage-011 "Pottery Vessel in the Shape of a Horse and Rider. National Museum of Korea")
 
 ## Visiting tips
 

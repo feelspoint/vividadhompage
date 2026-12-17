@@ -44,11 +44,11 @@ Ojo Harbor, right in front of Seongsan Ilchulbong, is where most of the photos i
 
 ![Seongsan Ilchulbong from Ojo Harbor](sea-008 "Seongsan Ilchulbong seen from Ojo Harbor. Seongsan, Jeju")
 
-Around the harbor you often find traces of people who live with the sea. On sunny days, squid hung neatly on lines dry in the sea breeze, and dol hareubang, Jeju's stone guardian statues, stand at the entrance of the bridge to watch over the village.
+Around the harbor you often find traces of people who live with the sea. On sunny days, squid hung neatly on lines dry in the sea breeze, and dol hareubang, Jeju's stone guardian statues, stand at the entrance of a small bridge that links one village to the next.
 
 ![Squid drying in the sea breeze](sea-011 "Squid drying on lines by the sea. Ojo Harbor, Seongsan, Jeju")
 
-![Dol hareubang at the bridge entrance](sea-009 "Dol hareubang on both sides of the bridge. Ojo Harbor, Seongsan, Jeju")
+![A small bridge linking the villages](sea-009 "A small bridge linking village to village, with dol hareubang on both sides. Ojo Harbor, Seongsan, Jeju")
 
 ## How to enjoy Jeju's sea
 
